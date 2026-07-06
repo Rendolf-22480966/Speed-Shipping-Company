@@ -54,6 +54,13 @@ DEFAULT_TRACKING_CODE = 'SS3409536472'
 ADMIN_USERNAME = os.environ.get('RBH_ADMIN_USER', 'Rendolf_001')
 ADMIN_PASSWORD = os.environ.get('RBH_ADMIN_PASS', 'iwasmadeforthisshid$$')
 
+# Shipment tracking is hidden from the public while on hold. Set RBH_SHIPPING_PUBLIC=1 to reopen.
+SHIPPING_TRACKING_PUBLIC = os.environ.get('RBH_SHIPPING_PUBLIC', '').lower() in ('1', 'true', 'yes')
+
+
+def _can_view_shipment_tracking():
+    return SHIPPING_TRACKING_PUBLIC or session.get('logged_in')
+
 
 def login_required(view):
     """Redirect to the login page if the admin is not authenticated."""
@@ -168,23 +175,32 @@ def track():
             show_port_warning=IS_LOCAL,
         )
 
-    shipment = get_shipment(code) if code else None
-    if code and not shipment:
-        shipment = _enrich_shipment({
-            'tracking_number': code,
-            'shipment_status': 'In Transit',
-            'asset_description': 'Secure Vault Transfer - Sovereign Cargo',
-            'last_location': 'Heathrow Airport',
-            'latitude': 51.47,
-            'longitude': -0.4543,
-            'city': 'Hounslow, UK',
-            **FREIGHT_DEFAULTS,
-        })
+    shipment = None
+    shipment_not_found = False
+
+    if code:
+        if _can_view_shipment_tracking():
+            shipment = get_shipment(code)
+            if not shipment:
+                shipment = _enrich_shipment({
+                    'tracking_number': code,
+                    'shipment_status': 'In Transit',
+                    'asset_description': 'Secure Vault Transfer - Sovereign Cargo',
+                    'last_location': 'Heathrow Airport',
+                    'latitude': 51.47,
+                    'longitude': -0.4543,
+                    'city': 'Hounslow, UK',
+                    **FREIGHT_DEFAULTS,
+                })
+        else:
+            shipment_not_found = True
+
     return render_template(
         'track.html',
         code=code,
         vault=None,
         shipment=shipment,
+        shipment_not_found=shipment_not_found,
         site_port=SITE_PORT,
         show_port_warning=IS_LOCAL,
     )
@@ -200,6 +216,8 @@ def api_get_vault(code):
 
 @app.route('/api/shipments/<code>', methods=['GET'])
 def api_get_shipment(code):
+    if not _can_view_shipment_tracking():
+        abort(404)
     record = get_shipment(code)
     if not record:
         abort(404)
@@ -217,6 +235,8 @@ def api_update_shipment(code):
 @app.route('/api/shipments/<code>/register', methods=['POST'])
 def api_register_shipment(code):
     """Register or update a shipment (used by admin + legacy localStorage sync)."""
+    if not _can_view_shipment_tracking():
+        abort(404)
     payload = request.get_json(silent=True) or {}
     record = upsert_shipment(code, payload)
     return jsonify(record)
@@ -230,6 +250,8 @@ def api_shipment_codes():
 @app.route('/api/shipments/<code>/advance', methods=['POST'])
 def api_advance_shipment(code):
     """Demo endpoint — advances to next route waypoint (simulates officer GPS update)."""
+    if not _can_view_shipment_tracking():
+        abort(404)
     record = advance_route(code)
     if not record:
         abort(404)
