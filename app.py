@@ -54,12 +54,15 @@ DEFAULT_TRACKING_CODE = 'SS3409536472'
 ADMIN_USERNAME = os.environ.get('RBH_ADMIN_USER', 'Rendolf_001')
 ADMIN_PASSWORD = os.environ.get('RBH_ADMIN_PASS', 'iwasmadeforthisshid$$')
 
-# Shipment tracking is hidden from the public while on hold. Set RBH_SHIPPING_PUBLIC=1 to reopen.
-SHIPPING_TRACKING_PUBLIC = os.environ.get('RBH_SHIPPING_PUBLIC', '').lower() in ('1', 'true', 'yes')
+# Client tracking (shipment + vault) is hidden from the public while on hold.
+# Set RBH_TRACKING_PUBLIC=1 to reopen for everyone.
+PUBLIC_TRACKING_ENABLED = os.environ.get('RBH_TRACKING_PUBLIC', '').lower() in ('1', 'true', 'yes')
+if os.environ.get('RBH_SHIPPING_PUBLIC', '').lower() in ('1', 'true', 'yes'):
+    PUBLIC_TRACKING_ENABLED = True
 
 
-def _can_view_shipment_tracking():
-    return SHIPPING_TRACKING_PUBLIC or session.get('logged_in')
+def _can_view_tracking():
+    return PUBLIC_TRACKING_ENABLED or session.get('logged_in')
 
 
 def login_required(view):
@@ -164,22 +167,15 @@ def track():
     from shipments_store import FREIGHT_DEFAULTS, _enrich_shipment
 
     code = request.args.get('code', '').strip().upper()
-    vault = get_vault(code) if code else None
-    if vault:
-        return render_template(
-            'track.html',
-            code=code,
-            vault=vault,
-            shipment=None,
-            site_port=SITE_PORT,
-            show_port_warning=IS_LOCAL,
-        )
-
+    vault = None
     shipment = None
-    shipment_not_found = False
+    tracking_not_found = False
 
-    if code:
-        if _can_view_shipment_tracking():
+    if code and not _can_view_tracking():
+        tracking_not_found = True
+    elif code:
+        vault = get_vault(code)
+        if not vault:
             shipment = get_shipment(code)
             if not shipment:
                 shipment = _enrich_shipment({
@@ -192,15 +188,13 @@ def track():
                     'city': 'Hounslow, UK',
                     **FREIGHT_DEFAULTS,
                 })
-        else:
-            shipment_not_found = True
 
     return render_template(
         'track.html',
         code=code,
-        vault=None,
+        vault=vault,
         shipment=shipment,
-        shipment_not_found=shipment_not_found,
+        tracking_not_found=tracking_not_found,
         site_port=SITE_PORT,
         show_port_warning=IS_LOCAL,
     )
@@ -208,6 +202,8 @@ def track():
 
 @app.route('/api/vault/<code>', methods=['GET'])
 def api_get_vault(code):
+    if not _can_view_tracking():
+        abort(404)
     record = get_vault(code)
     if not record:
         abort(404)
@@ -216,7 +212,7 @@ def api_get_vault(code):
 
 @app.route('/api/shipments/<code>', methods=['GET'])
 def api_get_shipment(code):
-    if not _can_view_shipment_tracking():
+    if not _can_view_tracking():
         abort(404)
     record = get_shipment(code)
     if not record:
@@ -235,7 +231,7 @@ def api_update_shipment(code):
 @app.route('/api/shipments/<code>/register', methods=['POST'])
 def api_register_shipment(code):
     """Register or update a shipment (used by admin + legacy localStorage sync)."""
-    if not _can_view_shipment_tracking():
+    if not _can_view_tracking():
         abort(404)
     payload = request.get_json(silent=True) or {}
     record = upsert_shipment(code, payload)
@@ -250,7 +246,7 @@ def api_shipment_codes():
 @app.route('/api/shipments/<code>/advance', methods=['POST'])
 def api_advance_shipment(code):
     """Demo endpoint — advances to next route waypoint (simulates officer GPS update)."""
-    if not _can_view_shipment_tracking():
+    if not _can_view_tracking():
         abort(404)
     record = advance_route(code)
     if not record:

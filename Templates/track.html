@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='leaflet/leaflet.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='tracking.css') }}?v=13">
+    <link rel="stylesheet" href="{{ url_for('static', filename='tracking.css') }}?v=14">
 </head>
 <body class="track-page{% if vault %} vault-client-page{% endif %}">
 
@@ -46,7 +46,7 @@
             </div>
         </div>
     </section>
-    {% elif not shipment_not_found %}
+    {% elif not tracking_not_found %}
     <section class="track-map-hero" aria-label="Live shipment map">
         <div id="liveTrackingMap" class="track-map-canvas"></div>
         <div class="track-map-hud">
@@ -170,12 +170,11 @@
             </div>
         </div>
 
-        {% elif shipment_not_found %}
+        {% elif tracking_not_found %}
         <div class="track-not-found" role="status">
-            <p class="track-not-found-eyebrow">Shipment tracking</p>
-            <h2 class="track-not-found-title">User not found</h2>
-            <p class="track-not-found-text">No shipment record matches reference <strong>{{ code }}</strong>. Shipment tracking is temporarily unavailable — please verify your code or contact Speed-Shipping and Security Company for assistance.</p>
-            <p class="track-not-found-hint">Vault custody references (security company) remain active. Enter your vault reference above if you are checking safe-keeping records.</p>
+            <p class="track-not-found-eyebrow">Tracking lookup</p>
+            <h2 class="track-not-found-title">Tracking cannot be found</h2>
+            <p class="track-not-found-text">No record matches reference <strong>{{ code }}</strong>. Tracking is temporarily unavailable — please verify your code or contact Speed-Shipping and Security Company for assistance.</p>
         </div>
 
         {% elif shipment %}
@@ -299,7 +298,7 @@
 
     <script src="{{ url_for('static', filename='leaflet/leaflet.js') }}"></script>
     <script src="{{ url_for('static', filename='tracking.js') }}?v=7"></script>
-    {% if not vault and not shipment_not_found %}
+    {% if not vault and not tracking_not_found %}
     <script>
         (function () {
             if (typeof L === 'undefined') {
