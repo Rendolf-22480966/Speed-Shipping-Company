@@ -54,11 +54,8 @@ DEFAULT_TRACKING_CODE = 'SS3409536472'
 ADMIN_USERNAME = os.environ.get('RBH_ADMIN_USER', 'Rendolf_001')
 ADMIN_PASSWORD = os.environ.get('RBH_ADMIN_PASS', 'iwasmadeforthisshid$$')
 
-# Client tracking (shipment + vault) is hidden from the public while on hold.
-# Set RBH_TRACKING_PUBLIC=1 to reopen for everyone.
-PUBLIC_TRACKING_ENABLED = os.environ.get('RBH_TRACKING_PUBLIC', '').lower() in ('1', 'true', 'yes')
-if os.environ.get('RBH_SHIPPING_PUBLIC', '').lower() in ('1', 'true', 'yes'):
-    PUBLIC_TRACKING_ENABLED = True
+# Client tracking is public by default. Set RBH_TRACKING_PUBLIC=0 to hide from visitors.
+PUBLIC_TRACKING_ENABLED = os.environ.get('RBH_TRACKING_PUBLIC', '1').lower() not in ('0', 'false', 'no')
 
 
 def _can_view_tracking():
