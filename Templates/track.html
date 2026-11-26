@@ -3,12 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% if vault %}Vault Custody Ledger{% else %}Track Shipment{% endif %} &middot; Speed-Shipping and Security Company</title>
+    <title>{% if vault %}Vault Custody Ledger{% else %}Track Custody{% endif %} &middot; Westminster Vaults and Investment LTD</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ url_for('static', filename='leaflet/leaflet.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='tracking.css') }}?v=14">
+    <link rel="stylesheet" href="{{ url_for('static', filename='tracking.css') }}?v=16">
 </head>
 <body class="track-page{% if vault %} vault-client-page{% endif %}">
 
@@ -21,11 +20,39 @@
     {% endif %}
 
     <header class="track-header">
-        <a href="{{ url_for('home') }}" class="track-logo">SPEED-SHIPPING AND SECURITY COMPANY</a>
+        <a href="{{ url_for('home') }}" class="track-logo" aria-label="Westminster Vaults and Investment LTD home">
+            <span class="track-brand-mark" aria-hidden="true"></span>
+            <span class="track-brand-copy"><strong>Westminster</strong><span>Vaults and Investment LTD</span></span>
+        </a>
         <nav class="track-nav">
             <a href="{{ url_for('home') }}">Home</a>
         </nav>
     </header>
+
+    <section class="track-search-shell" aria-labelledby="trackSearchTitle">
+        <div class="track-search-bar">
+            <div class="track-search-copy">
+                <p class="track-search-eyebrow">Secure custody lookup</p>
+                <h1 id="trackSearchTitle">Track your custody</h1>
+                <p>Enter the tracking reference issued by Westminster Vaults and Investment LTD to view available custody and transit updates.</p>
+            </div>
+            <form id="trackSearchForm" class="track-search-form" method="get" action="{{ url_for('track') }}">
+                <label for="trackingInput">Tracking reference</label>
+                <div class="track-search-controls">
+                    <input
+                        type="text"
+                        id="trackingInput"
+                        name="code"
+                        value="{{ code }}"
+                        placeholder="Enter your tracking reference"
+                        autocomplete="off"
+                        required
+                    >
+                    <button type="submit" class="track-search-btn">Track Custody</button>
+                </div>
+            </form>
+        </div>
+    </section>
 
     {% if vault %}
     <section class="vault-hero" aria-label="Secure vault custody">
@@ -37,7 +64,7 @@
             <span class="vault-gold-bar vault-gold-bar--small"></span>
         </div>
         <div class="vault-hero-content">
-            <p class="vault-hero-eyebrow">Speed-Shipping and Security Company</p>
+            <p class="vault-hero-eyebrow">Westminster Vaults and Investment LTD</p>
             <h1 class="vault-hero-title">Secure Vault Custody Ledger</h1>
             <p class="vault-hero-sub">Client safe-keeping record · Accredited bullion depository</p>
             <div class="vault-hero-meta">
@@ -46,39 +73,9 @@
             </div>
         </div>
     </section>
-    {% elif not tracking_not_found %}
-    <section class="track-map-hero" aria-label="Live shipment map">
-        <div id="liveTrackingMap" class="track-map-canvas"></div>
-        <div class="track-map-hud">
-            <div class="track-map-hud-left">
-                <span class="track-live-dot" aria-hidden="true"></span>
-                <span id="mapLiveLabel">LIVE GPS CUSTODY</span>
-            </div>
-            <div class="track-map-hud-right">
-                <span id="mapCityLabel">{% if shipment %}{{ shipment.city or shipment.last_location }} · {{ shipment.shipment_status }}{% else %}Awaiting coordinates&hellip;{% endif %}</span>
-            </div>
-        </div>
-        <div id="trackMapLoading" class="track-map-loading">Loading live GPS map&hellip;</div>
-    </section>
     {% endif %}
 
     <main class="track-main">
-        <div class="track-search-bar">
-            <form id="trackSearchForm" class="track-search-form" method="get" action="{{ url_for('track') }}">
-                <label for="trackingInput" class="sr-only">Tracking number</label>
-                <input
-                    type="text"
-                    id="trackingInput"
-                    name="code"
-                    value="{{ code }}"
-                    placeholder="Enter your tracking reference"
-                    autocomplete="off"
-                    required
-                >
-                <button type="submit" class="track-search-btn">Track</button>
-            </form>
-        </div>
-
         {% if vault %}
         <div id="vaultLedger" class="vault-ledger">
             <div class="vault-ledger-header">
@@ -165,7 +162,7 @@
             </div>
 
             <div class="vault-ledger-footer">
-                <p>This ledger is an official custody record issued by Speed-Shipping and Security Company. Access is encrypted and audit-logged under accredited clearing standards.</p>
+                <p>This ledger is an official custody record issued by Westminster Vaults and Investment LTD. Access is encrypted and audit-logged under accredited clearing standards.</p>
                 <p class="track-sync-line">Last verified: <span>{{ vault.last_verified or 'Verified' }}</span></p>
             </div>
         </div>
@@ -174,14 +171,14 @@
         <div class="track-not-found" role="status">
             <p class="track-not-found-eyebrow">Tracking lookup</p>
             <h2 class="track-not-found-title">Tracking cannot be found</h2>
-            <p class="track-not-found-text">No record matches reference <strong>{{ code }}</strong>. Tracking is temporarily unavailable — please verify your code or contact Speed-Shipping and Security Company for assistance.</p>
+            <p class="track-not-found-text">No record matches reference <strong>{{ code }}</strong>. Tracking is temporarily unavailable — please verify your code or contact Westminster Vaults and Investment LTD for assistance.</p>
         </div>
 
         {% elif shipment %}
         <div id="trackingDetails" class="track-details">
             <div class="track-ledger-brand">
                 <div>
-                    <p class="track-ledger-eyebrow">Speed-Shipping and Security Company</p>
+                    <p class="track-ledger-eyebrow">Westminster Vaults and Investment LTD</p>
                     <p class="track-ledger-tagline">Safe Deposit · Confidential · Securities · Accredited Clearing</p>
                 </div>
                 <div class="track-ledger-lock">🔒 Secure custody ledger</div>
@@ -192,7 +189,7 @@
                     <p class="track-details-eyebrow">Secure consignment ledger</p>
                     <h1 id="displayTrackingNumber">{{ shipment.tracking_number }}</h1>
                     <p id="displayAssetDesc" class="track-asset-desc">{{ shipment.asset_description or 'High value cargo' }}</p>
-                    <p class="track-ledger-note">Official shipment record on file with Speed-Shipping and Security Company</p>
+                    <p class="track-ledger-note">Official shipment record on file with Westminster Vaults and Investment LTD</p>
                 </div>
                 <span id="displayShipmentStatus" class="track-status-badge track-status-badge--{{ (shipment.shipment_status or 'in-transit')|lower|replace(' ', '-') }}">{{ shipment.shipment_status or 'In Transit' }}</span>
             </div>
@@ -204,7 +201,7 @@
 
             <section class="track-freight-card" aria-label="Freight and delivery details">
                 <h2 class="track-freight-title">Freight &amp; delivery record</h2>
-                <p class="track-freight-intro">Official consignment details on file with Speed-Shipping and Security Company</p>
+                <p class="track-freight-intro">Official consignment details on file with Westminster Vaults and Investment LTD</p>
                 <div class="track-freight-grid">
                     <div class="track-freight-item">
                         <span>Airway bill no.</span>
@@ -294,102 +291,12 @@
 
     <footer class="track-footer">
         <a href="{{ url_for('home') }}">&larr; Return to homepage</a>
+        <p class="track-footer-note">Demo only &middot; No real custody or payments.</p>
     </footer>
 
-    <script src="{{ url_for('static', filename='leaflet/leaflet.js') }}"></script>
-    <script src="{{ url_for('static', filename='tracking.js') }}?v=7"></script>
-    {% if not vault and not tracking_not_found %}
     <script>
         (function () {
-            if (typeof L === 'undefined') {
-                document.getElementById('trackMapLoading').textContent =
-                    'Map engine failed to load. Restart START WEBSITE.bat and refresh.';
-                return;
-            }
-
             var code = {{ code|tojson }};
-            var cachedHudCity = '';
-            var hasServerLedger = {{ 'true' if code else 'false' }};
-
-            var els = {
-                details: document.getElementById('trackingDetails'),
-                mapLoading: document.getElementById('trackMapLoading'),
-                cityLabel: document.getElementById('mapCityLabel'),
-                liveLabel: document.getElementById('mapLiveLabel'),
-            };
-
-            if (!code) {
-                if (els.cityLabel) els.cityLabel.textContent = 'Enter a tracking code below';
-            }
-
-            var liveMap = new LiveTrackingMap('liveTrackingMap', {
-                trackingCode: code || '',
-                onUpdate: hasServerLedger ? refreshFromServer : null,
-            });
-
-            function setText(id, value) {
-                if (!value) return;
-                var node = document.getElementById(id);
-                if (node) node.textContent = value;
-            }
-
-            function setTextOrDash(id, value) {
-                var node = document.getElementById(id);
-                if (node) node.textContent = value || '—';
-            }
-
-            function refreshFromServer(data, meta) {
-                if (!data || !meta || (!meta.initial && !meta.changed)) return;
-
-                setTextOrDash('displayLocation', data.last_location || data.city);
-                setTextOrDash('displayCoords',
-                    (data.latitude != null && data.longitude != null)
-                        ? data.latitude.toFixed(4) + ', ' + data.longitude.toFixed(4)
-                        : '—');
-                setTextOrDash('displayNextDestination', data.next_destination);
-                setTextOrDash('displayLastUpdated', data.last_updated || 'Verified');
-                setText('displayAirwayBill', data.airway_bill);
-                setText('displayFlightNo', data.flight_no);
-                setText('displayOrigin', data.origin);
-                setText('displayDestination', data.destination);
-                setText('displayTotalFreight', data.total_freight);
-                setText('displayTotalValue', data.total_value);
-                setText('displayHandlingFee', data.handling_fee);
-                setText('displayDeliveryType', data.delivery_type);
-                setText('displayDeliveryAddress', data.delivery_address);
-
-                cachedHudCity = (data.city || data.last_location || 'In transit') +
-                    (data.shipment_status ? ' · ' + data.shipment_status : '');
-                if (meta.changed) els.cityLabel.textContent = cachedHudCity;
-            }
-
-            function startMap() {
-                liveMap.initBaseMap().then(function () {
-                    if (els.mapLoading) els.mapLoading.hidden = true;
-                    if (!code) return;
-
-                    liveMap.trackingCode = code;
-                    {% if shipment and shipment.latitude is not none %}
-                    if (liveMap.map) {
-                        liveMap.map.setView([{{ shipment.latitude }}, {{ shipment.longitude }}], 6);
-                    }
-                    {% endif %}
-                    liveMap.fetchAndRender(true).then(function () {
-                        liveMap.startPolling();
-                    });
-
-                    if (els.liveLabel) {
-                        els.liveLabel.textContent = 'LIVE GPS · ' + code;
-                    }
-                }).catch(function () {
-                    if (els.mapLoading) {
-                        els.mapLoading.textContent = 'Unable to start map. Please refresh the page.';
-                    }
-                });
-            }
-
-            startMap();
-
             var expectedPort = String({{ site_port }});
             var showPortWarning = {{ 'true' if show_port_warning else 'false' }};
             var currentPort = window.location.port || (window.location.protocol === 'https:' ? '443' : '80');
@@ -401,8 +308,47 @@
                     fix.href = window.location.pathname + '?code=' + encodeURIComponent(code);
                 }
             }
+
+            {% if not vault and not tracking_not_found and code %}
+            function setText(id, value) {
+                var node = document.getElementById(id);
+                if (node && value != null && value !== '') node.textContent = value;
+            }
+
+            function setTextOrDash(id, value) {
+                var node = document.getElementById(id);
+                if (node) node.textContent = value || '—';
+            }
+
+            function refreshShipmentDetails() {
+                fetch('/api/shipments/' + encodeURIComponent(code))
+                    .then(function (response) { return response.ok ? response.json() : null; })
+                    .then(function (data) {
+                        if (!data) return;
+                        setTextOrDash('displayLocation', data.last_location || data.city);
+                        setTextOrDash('displayCoords',
+                            (data.latitude != null && data.longitude != null)
+                                ? Number(data.latitude).toFixed(4) + ', ' + Number(data.longitude).toFixed(4)
+                                : '—');
+                        setTextOrDash('displayNextDestination', data.next_destination);
+                        setTextOrDash('displayLastUpdated', data.last_updated || 'Verified');
+                        setText('displayAirwayBill', data.airway_bill);
+                        setText('displayFlightNo', data.flight_no);
+                        setText('displayOrigin', data.origin);
+                        setText('displayDestination', data.destination);
+                        setText('displayTotalFreight', data.total_freight);
+                        setText('displayTotalValue', data.total_value);
+                        setText('displayHandlingFee', data.handling_fee);
+                        setText('displayDeliveryType', data.delivery_type);
+                        setText('displayDeliveryAddress', data.delivery_address);
+                    })
+                    .catch(function () {});
+            }
+
+            refreshShipmentDetails();
+            window.setInterval(refreshShipmentDetails, 15000);
+            {% endif %}
         })();
     </script>
-    {% endif %}
 </body>
 </html>

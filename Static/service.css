@@ -86,16 +86,19 @@
 }
 
 .service-logo {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 9px;
     text-decoration: none;
     color: #fff;
     line-height: 1.45;
-    max-width: 55%;
+    max-width: 60%;
     transition: color 0.35s ease;
 }
+
+.service-logo .brand-emblem { flex-basis: 66px; width: 66px; height: 42px; background-size: 117px 73px; }
+.service-logo .brand-wordmark strong { font-size: 12px; letter-spacing: 1.5px; }
+.service-logo .brand-wordmark span { font-size: 6px; letter-spacing: 0.8px; }
 
 .service-header.is-solid .service-logo {
     color: #0a1628;
@@ -778,9 +781,13 @@ a.solution-card-link {
     }
 
     .service-logo {
-        font-size: 9px;
         max-width: 50%;
     }
+
+    .service-logo .brand-emblem { flex-basis: 48px; width: 48px; height: 30px; background-size: 85px 53px; }
+    .service-logo .brand-wordmark { gap: 2px; }
+    .service-logo .brand-wordmark strong { font-size: 10px; letter-spacing: 0.9px; }
+    .service-logo .brand-wordmark span { font-size: 5px; letter-spacing: 0.35px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

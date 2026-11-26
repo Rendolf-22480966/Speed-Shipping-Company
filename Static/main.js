@@ -1,5 +1,5 @@
 // ==========================================================================
-//  Speed-Shipping and Security Company - site interactions
+//  Westminster Vaults and Investment LTD - site interactions
 //  Page entrance, live adverts carousel, smooth-scroll nav,
 //  animated stat counters, and the interactive global network map.
 // ==========================================================================
@@ -19,6 +19,8 @@
       }, 120);
     }
 
+    initHeroVideo();
+    initContactForm();
     setFooterYear();
     initAdverts();
     initSmoothNav();
@@ -26,6 +28,47 @@
     initMap();
     initNetworkAccordion();
   });
+
+  function initHeroVideo() {
+    var video = document.querySelector('.hero-video');
+    if (!video) return;
+
+    if (prefersReduced) {
+      video.pause();
+      video.removeAttribute('autoplay');
+      return;
+    }
+
+    var playAttempt = video.play();
+    if (playAttempt && typeof playAttempt.catch === 'function') {
+      playAttempt.catch(function () {});
+    }
+  }
+
+  function initContactForm() {
+    var form = document.getElementById('contactForm');
+    if (!form) return;
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var values = new FormData(form);
+      var name = String(values.get('name') || '').trim();
+      var recipient = form.getAttribute('data-recipient');
+      var subject = 'Website enquiry from ' + name;
+      var body = [
+        'Name: ' + name,
+        'Email: ' + String(values.get('email') || '').trim(),
+        'Phone: ' + String(values.get('phone') || '').trim(),
+        'Company: ' + String(values.get('company') || '').trim(),
+        'Service: ' + String(values.get('service') || '').trim(),
+        '',
+        'Message:',
+        String(values.get('message') || '').trim(),
+      ].join('\n');
+
+      window.location.href = 'mailto:' + recipient + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    });
+  }
 
   // ---- Footer year ----
   function setFooterYear() {
@@ -102,9 +145,6 @@
     document.querySelectorAll('[data-target]').forEach(function (el) {
       el.addEventListener('click', function (e) {
         var id = el.getAttribute('data-target');
-        if (id === 'tracking') {
-          id = window.matchMedia('(min-width: 768px)').matches ? 'trackingDesktop' : 'tracking';
-        }
         var target = document.getElementById(id);
         if (!target) return;
         e.preventDefault();
@@ -194,16 +234,11 @@
       worldCopyJump: true,
     });
 
-    // Dark tile layer for the luxury look
-    L.tileLayer(
-      'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-      {
-        attribution:
-          '&copy; OpenStreetMap &copy; CARTO',
-        subdomains: 'abcd',
-        maxZoom: 19,
-      }
-    ).addTo(map);
+    // Use the same key-free OpenStreetMap tiles as the shipment tracking map.
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors',
+      maxZoom: 19,
+    }).addTo(map);
 
     var goldIcon = L.divIcon({
       className: '',

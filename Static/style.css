@@ -24,163 +24,14 @@ body {
     border: 0;
 }
 
-/* Desktop fixed tracking strip — hidden on phone */
-.top-track-bar {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 1100;
-    background: linear-gradient(180deg, #0c1a2e 0%, #081422 100%);
-    border-bottom: 2px solid rgba(212, 175, 55, 0.35);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
-}
-
-.top-track-inner {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 6px 20px;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 16px;
-}
-
-.top-track-label {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-shrink: 0;
-}
-
-.top-track-icon {
-    font-size: 12px;
-    line-height: 1;
-    opacity: 0.9;
-}
-
-.top-track-title {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: #d4af37;
-    white-space: nowrap;
-}
-
-.top-track-form {
-    flex: 1;
-    min-width: 0;
-}
-
-.top-track-input-wrap.input-wrapper {
-    flex-direction: row;
-    gap: 0;
-    align-items: stretch;
-}
-
-.top-track-input-wrap input {
-    flex: 1;
-    min-width: 0;
-    text-align: left;
-    text-transform: none;
-    letter-spacing: 0.3px;
-    padding: 9px 14px;
-    font-size: 13px;
-    border: 1px solid rgba(212, 175, 55, 0.35);
-    background: rgba(0, 0, 0, 0.55);
-    border-radius: 4px 0 0 4px;
-}
-
-.top-track-input-wrap input:focus {
-    border-color: #d4af37;
-    box-shadow: none;
-}
-
-.top-track-submit {
-    padding: 9px 22px;
-    width: auto;
-    min-width: 100px;
-    flex-shrink: 0;
-    font-size: 11px;
-    letter-spacing: 1.5px;
-    border-radius: 0 4px 4px 0;
-    box-shadow: 0 8px 20px rgba(212, 175, 55, 0.2);
-}
-
-/* Phone: compact tracking pills in nav — same scale as Officer Login */
-.nav-track-form {
-    display: flex;
-    align-items: stretch;
-    flex: 0 0 auto;
-    max-width: 138px;
-}
-
-.nav-track-input {
-    width: 62px;
-    max-width: 62px;
-    min-width: 0;
-    padding: 9px 6px;
-    font-size: 10px;
-    letter-spacing: 0.2px;
-    text-transform: none;
-    color: #ffffff;
-    background: rgba(0, 0, 0, 0.55);
-    border: 1px solid rgba(212, 175, 55, 0.55);
-    border-right: none;
-    border-radius: 4px 0 0 4px;
-    outline: none;
-}
-
-.nav-track-input:focus {
-    border-color: #d4af37;
-}
-
-.nav-track-input::placeholder {
-    color: rgba(255, 255, 255, 0.45);
-    font-size: 9px;
-}
-
-.nav-track-submit {
-    padding: 9px 10px;
-    font-size: 10px;
-    letter-spacing: 1.5px;
-    font-weight: 700;
-    text-transform: uppercase;
-    color: #0a0a0a;
-    background: linear-gradient(90deg, #d4af37, #f7e09b);
-    border: none;
-    border-radius: 0 4px 4px 0;
-    cursor: pointer;
-    white-space: nowrap;
-    line-height: 1;
-}
-
-@media (min-width: 768px) {
-    body {
-        padding-top: 48px;
-    }
-
-    .top-track-bar {
-        display: block;
-    }
-
-    .nav-track-form {
-        display: none;
-    }
-}
-
 @media (max-width: 767px) {
     .premium-nav {
         padding: 10px 8px;
     }
 
     .premium-nav .logo {
-        font-size: 8px;
-        letter-spacing: 1px;
-        max-width: 42%;
-        line-height: 1.3;
+        gap: 7px;
+        max-width: 56%;
     }
 
     .nav-actions {
@@ -232,7 +83,8 @@ body {
     position: relative;
     width: 100%;
     height: 100vh; /* Takes full height of the device screen */
-    background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.9)), url('images/hero.jpg') no-repeat center center/cover;
+    background: #050505;
+    isolation: isolate;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -240,12 +92,32 @@ body {
     overflow: hidden;
 }
 
+.hero-video {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    pointer-events: none;
+}
+
+.hero-video-shade {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.25) 72%),
+                linear-gradient(0deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.12) 68%);
+}
+
 .hero-motion-layer {
     position: absolute;
     inset: 0;
     pointer-events: none;
     overflow: hidden;
-    z-index: 1;
+    z-index: 3;
 }
 
 .luxury-hero::before {
@@ -253,7 +125,7 @@ body {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    z-index: 0;
+    z-index: 2;
     background-image: radial-gradient(circle at 5% 10%, rgba(255,255,255,0.65) 1px, transparent 0),
                       radial-gradient(circle at 22% 35%, rgba(212,175,55,0.4) 1px, transparent 0),
                       radial-gradient(circle at 45% 15%, rgba(255,255,255,0.35) 1px, transparent 0),
@@ -285,29 +157,6 @@ body {
     border-radius: 50%;
     opacity: 0.95;
     transform: translate3d(0, 0, 0);
-}
-
-.floating-ship {
-    width: 90px;
-    height: 32px;
-    top: 20%;
-    left: 10%;
-    background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(212,175,55,0.5));
-    border-radius: 24px 24px 12px 12px;
-    box-shadow: 0 0 30px rgba(212,175,55,0.14);
-    animation: shipGlide 18s ease-in-out infinite;
-}
-
-.floating-ship::before {
-    content: '';
-    position: absolute;
-    left: 12px;
-    top: 50%;
-    width: 16px;
-    height: 8px;
-    background: rgba(0,0,0,0.18);
-    border-radius: 999px;
-    transform: translateY(-50%);
 }
 
 .floating-jewel {
@@ -389,16 +238,7 @@ body {
 .premium-nav,
 .scroll-arrow {
     position: relative;
-    z-index: 2;
-}
-
-@keyframes shipGlide {
-    0% { transform: translate(0, 0) scale(1); }
-    20% { transform: translate(28px, 12px) scale(1.04); }
-    40% { transform: translate(0, 36px) scale(1.02); }
-    60% { transform: translate(-40px, 22px) scale(0.98); }
-    80% { transform: translate(12px, 10px) scale(1.01); }
-    100% { transform: translate(0, 0) scale(1); }
+    z-index: 4;
 }
 
 @keyframes jewelFloat {
@@ -435,12 +275,58 @@ body {
 }
 
 .premium-nav .logo {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    line-height: 1.45;
-    color: #d4af37;
+    display: flex;
+    align-items: center;
+    gap: 10px;
     max-width: 58%;
+    color: #d4af37;
+    text-decoration: none;
+}
+
+.brand-emblem {
+    display: block;
+    flex: 0 0 96px;
+    width: 96px;
+    height: 60px;
+    background: url('images/westminster-logo.jpg') center top / 170px 106px no-repeat;
+}
+
+.brand-wordmark {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 4px;
+    line-height: 1.15;
+    text-transform: uppercase;
+}
+
+.brand-wordmark strong {
+    color: #f7e09b;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2.4px;
+}
+
+.brand-wordmark span {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 7px;
+    font-weight: 600;
+    letter-spacing: 1.35px;
+    white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+    .brand-emblem {
+        flex-basis: 60px;
+        width: 60px;
+        height: 38px;
+        background-size: 106px 66px;
+    }
+
+    .brand-wordmark { gap: 3px; }
+    .brand-wordmark strong { font-size: 10px; letter-spacing: 1.1px; }
+    .brand-wordmark span { font-size: 6px; letter-spacing: 0.65px; }
 }
 
 @media (min-width: 768px) {
@@ -832,37 +718,123 @@ body {
 
 /* PREMIUM CONTACT FORM STYLING */
 .premium-contact {
-    padding: 60px 25px 100px 25px;
-    background-color: #000000;
+    padding: 88px 24px;
+    background: linear-gradient(180deg, #080808 0%, #050505 100%);
+}
+
+.contact-section-heading {
+    max-width: 760px;
+    margin: 0 auto 42px;
     text-align: center;
 }
 
-.premium-contact h2 {
-    font-size: 24px;
-    font-weight: 700;
-    letter-spacing: 4px;
+.contact-eyebrow,
+.contact-info-kicker {
     color: #d4af37;
-    margin-bottom: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
 }
 
-.contact-address {
-    font-size: 13px;
-    letter-spacing: 1px;
-    color: #aaa;
+.contact-section-heading h2 {
+    margin: 10px 0 14px;
+    font-size: clamp(26px, 3vw, 36px);
+    letter-spacing: 3px;
+}
+
+.contact-section-heading > p:last-child,
+.contact-info-intro {
+    color: #b7b7b7;
+    font-size: 14px;
     line-height: 1.8;
-    margin-bottom: 36px;
-    font-weight: 300;
 }
 
+.contact-layout {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.15fr);
+    gap: 28px;
+    align-items: start;
+}
+
+.contact-info-card,
 .luxury-form {
     width: 100%;
-    max-width: 500px;
-    margin: 0 auto;
+    padding: 34px;
+    border: 1px solid #28241a;
+    border-radius: 8px;
+    background: #0d0d0d;
     text-align: left;
 }
 
+.contact-info-card { background: #050505; }
+
+.contact-logo {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    margin: -8px 0 14px;
+    border: 1px solid #1c1c1c;
+    border-radius: 4px;
+}
+
+.contact-info-card h3 {
+    margin: 14px 0 10px;
+    color: #fff;
+    font-size: 24px;
+}
+
+.contact-info-intro {
+    margin-bottom: 28px;
+}
+
+.contact-details-list {
+    display: grid;
+    gap: 20px;
+}
+
+.contact-detail {
+    display: grid;
+    gap: 7px;
+}
+
+.contact-detail > span {
+    color: #888;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+}
+
+.contact-detail a,
+.contact-detail address {
+    color: #eee;
+    font-size: 14px;
+    font-style: normal;
+    line-height: 1.7;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.contact-detail a:hover {
+    color: #f7e09b;
+}
+
+.contact-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 18px;
+}
+
+.contact-form-full {
+    grid-column: 1 / -1;
+}
+
 .form-group {
-    margin-bottom: 25px;
+    margin-bottom: 18px;
 }
 
 .form-group label {
@@ -875,21 +847,42 @@ body {
     font-weight: 600;
 }
 
-.form-group input {
+.form-group input,
+.form-group select,
+.form-group textarea {
     width: 100%;
-    padding: 15px;
-    background-color: #111111;
-    border: 1px solid #333333;
+    padding: 13px 14px;
+    background-color: #090909;
+    border: 1px solid #383838;
+    border-radius: 4px;
     color: #ffffff;
     font-size: 14px;
     font-weight: 300;
-    letter-spacing: 0.5px;
     outline: none;
-    transition: border 0.3s ease;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
-.form-group input:focus {
-    border: 1px solid #d4af37;
+.form-group select:invalid {
+    color: #929292;
+}
+
+.form-group textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #d4af37;
+    background-color: #101010;
+}
+
+.contact-form-note {
+    margin: 0 0 8px;
+    color: #949494;
+    font-size: 11px;
+    line-height: 1.6;
 }
 
 .gold-submit-btn {
@@ -904,12 +897,20 @@ body {
     font-weight: 700;
     cursor: pointer;
     transition: all 0.3s ease;
-    margin-top: 15px;
+    margin-top: 10px;
 }
 
 .gold-submit-btn:hover {
     background-color: #d4af37;
     color: #000000;
+}
+
+@media (max-width: 760px) {
+    .premium-contact { padding: 64px 18px; }
+    .contact-layout { grid-template-columns: 1fr; gap: 20px; }
+    .contact-info-card, .luxury-form { padding: 24px 20px; }
+    .contact-form-grid { grid-template-columns: 1fr; }
+    .contact-form-full { grid-column: auto; }
 }
 
 /* SECURE TRACKING PORTAL DESIGN */
@@ -1138,6 +1139,7 @@ body {
 }
 
 .track-btn {
+    display: block;
     width: 100%;
     padding: 12px;
     background: transparent;
@@ -1148,6 +1150,8 @@ body {
     font-weight: 700;
     cursor: pointer;
     text-transform: uppercase;
+    text-align: center;
+    text-decoration: none;
 }
 
 .track-btn:hover {
@@ -1198,24 +1202,11 @@ body {
 }
 
 /* 3. Smooth Card Image Scale Zoom Setup */
-.luxury-hero,
 .service-card {
     background-attachment: scroll;
     overflow: hidden; /* Keeps the zoom effect inside the card borders */
     transition: background-position 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
     will-change: background-position, transform;
-}
-
-@keyframes heroBackgroundDrift {
-    0% {
-        background-position: center 45%;
-    }
-    50% {
-        background-position: center 55%;
-    }
-    100% {
-        background-position: center 45%;
-    }
 }
 
 @keyframes cardBackgroundDrift {
@@ -1228,10 +1219,6 @@ body {
     100% {
         background-position: center 45%;
     }
-}
-
-.luxury-hero {
-    animation: heroBackgroundDrift 12s ease-in-out infinite;
 }
 
 .service-card {
@@ -1308,12 +1295,6 @@ body {
     color: transparent;
     background-size: 200px 100%;
     animation: goldSheen 5s linear infinite;
-}
-
-@media (min-width: 1024px) {
-    .luxury-hero {
-        background-attachment: fixed; /* Holds building background steady while text glides over it */
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1395,6 +1376,18 @@ html.is-loaded body {
     color: #f7e09b;
 }
 
+.nav-contact-link {
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.nav-contact-link:hover { color: #f7e09b; }
+
 .nav-login {
     font-size: 11px;
     letter-spacing: 2px;
@@ -1412,6 +1405,11 @@ html.is-loaded body {
 .nav-login:hover {
     background: #ffffff;
     transform: translateY(-1px);
+}
+
+@media (max-width: 767px) {
+    .nav-track-link,
+    .nav-contact-link { display: none; }
 }
 
 /* --- Live adverts carousel --- */
@@ -1981,6 +1979,9 @@ html.is-loaded body {
 }
 
 .auth-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     color: var(--gold);
     font-size: 11px;
     letter-spacing: 2px;

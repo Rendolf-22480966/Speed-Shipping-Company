@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ service.title }} &middot; Speed-Shipping and Security Company</title>
+    <title>{{ service.title }} &middot; Westminster Vaults and Investment LTD</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -16,14 +16,17 @@
     <div id="serviceLoader" class="service-loader" aria-hidden="true">
         <div class="service-loader-inner">
             <div class="service-loader-ring"></div>
-            <p class="service-loader-brand">SPEED-SHIPPING AND SECURITY</p>
+            <p class="service-loader-brand">WESTMINSTER VAULTS AND INVESTMENT LTD</p>
             <p class="service-loader-text">Establishing secure connection&hellip;</p>
         </div>
     </div>
 
     <header class="service-header" id="serviceHeader">
         <div class="service-header-inner">
-            <a href="{{ url_for('home') }}" class="service-logo">SPEED-SHIPPING AND SECURITY COMPANY</a>
+            <a href="{{ url_for('home') }}" class="service-logo brand-lockup" aria-label="Westminster Vaults and Investment LTD home">
+                <span class="brand-emblem" aria-hidden="true"></span>
+                <span class="brand-wordmark"><strong>Westminster</strong><span>Vaults and Investment LTD</span></span>
+            </a>
             <nav class="service-nav">
                 <a href="{{ url_for('home') }}#solutions">Services</a>
                 <a href="{{ url_for('home') }}#contact">Contact</a>
@@ -79,7 +82,8 @@
                 </ul>
                 <address class="service-trust-address">
                     Shoreham Road East, Hounslow<br>
-                    Middlesex, TW6 3UA
+                    Middlesex, TW6 3UA<br>
+                    United Kingdom
                 </address>
             </aside>
         </div>
@@ -90,7 +94,7 @@
         <div class="service-container">
             <span class="service-eyebrow">Security Framework</span>
             <h2 class="service-security-title">How we protect your assets</h2>
-            <p class="service-security-intro">Every Speed-Shipping operation is governed by documented security protocols — from access control and GPS monitoring to chain-of-custody and audit reporting.</p>
+            <p class="service-security-intro">Every Westminster Vaults and Investment LTD operation is governed by documented security protocols — from access control and GPS monitoring to chain-of-custody and audit reporting.</p>
             <div class="service-security-grid">
                 {% for protocol in service.security_protocols %}
                 <article class="service-security-card">
@@ -198,7 +202,7 @@
     <footer class="service-footer">
         <div class="service-container service-footer-inner">
             <div>
-                <strong>SPEED-SHIPPING AND SECURITY COMPANY</strong>
+                <strong>WESTMINSTER VAULTS AND INVESTMENT LTD</strong>
                 <p>Safe Deposit &middot; Confidential &middot; Securities &middot; Accredited Clearing</p>
             </div>
             <div class="service-footer-links">
@@ -207,7 +211,7 @@
                 <a href="{{ url_for('home') }}#contact">Contact</a>
             </div>
         </div>
-        <div class="service-container service-footer-copy">&copy; {{ year }} Speed-Shipping and Security Company</div>
+        <div class="service-container service-footer-copy">&copy; {{ year }} Westminster Vaults and Investment LTD &middot; Demo only; no real custody or payments.</div>
     </footer>
 
     <script src="{{ url_for('static', filename='service.js') }}"></script>

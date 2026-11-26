@@ -1,4 +1,5 @@
 import os
+import secrets
 from datetime import datetime
 from functools import wraps
 
@@ -35,8 +36,8 @@ app = Flask(
     static_url_path='/static',
 )
 
-# Secret key signs the session cookie. Override in production via env var.
-app.secret_key = os.environ.get('RBH_SECRET_KEY', 'change-this-royal-bullion-secret-key')
+# Use the configured deployment secret; create a temporary key for local runs.
+app.secret_key = os.environ.get('RBH_SECRET_KEY') or secrets.token_hex(32)
 app.config['TEMPLATES_AUTO_RELOAD'] = True
 app.config['SESSION_COOKIE_HTTPONLY'] = True
 app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
@@ -49,10 +50,10 @@ ON_RENDER = os.environ.get('RENDER') == 'true' or bool(os.environ.get('RENDER_EX
 if ON_RENDER or (not IS_LOCAL and os.environ.get('PORT')):
     app.config['SESSION_COOKIE_SECURE'] = True
 
-# Demo credentials. In production, replace with a real user store / hashed passwords.
+# Admin credentials must be configured through environment variables.
 DEFAULT_TRACKING_CODE = 'SS3409536472'
-ADMIN_USERNAME = os.environ.get('RBH_ADMIN_USER', 'Rendolf_001')
-ADMIN_PASSWORD = os.environ.get('RBH_ADMIN_PASS', 'iwasmadeforthisshid$$')
+ADMIN_USERNAME = os.environ.get('RBH_ADMIN_USER')
+ADMIN_PASSWORD = os.environ.get('RBH_ADMIN_PASS')
 
 # Client tracking is public by default. Set RBH_TRACKING_PUBLIC=0 to hide from visitors.
 PUBLIC_TRACKING_ENABLED = os.environ.get('RBH_TRACKING_PUBLIC', '1').lower() not in ('0', 'false', 'no')
@@ -100,7 +101,7 @@ def login():
         password = request.form.get('password', '')
         next_url = _safe_next_url(request.form.get('next') or request.args.get('next'))
 
-        if username == ADMIN_USERNAME and password == ADMIN_PASSWORD:
+        if ADMIN_USERNAME and ADMIN_PASSWORD and username == ADMIN_USERNAME and password == ADMIN_PASSWORD:
             session.permanent = True
             session['logged_in'] = True
             session['user'] = username

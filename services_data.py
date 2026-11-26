@@ -1,4 +1,4 @@
-"""Structured content for each Speed-Shipping service detail page."""
+"""Structured content for each Westminster Vaults and Investment LTD service detail page."""
 
 SERVICES = {
     'cash-in-transit': {

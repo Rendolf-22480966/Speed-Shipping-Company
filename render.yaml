@@ -14,6 +14,6 @@ services:
       - key: RBH_SECRET_KEY
         generateValue: true
       - key: RBH_ADMIN_USER
-        value: Rendolf_001
+        sync: false
       - key: RBH_ADMIN_PASS
         sync: false

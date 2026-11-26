@@ -8,7 +8,7 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Vault Administration &middot; Speed-Shipping and Security Company</title>
+    <title>Vault Administration &middot; Westminster Vaults and Investment LTD</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
 
@@ -58,7 +58,13 @@
 
         .admin-topbar { max-width: 760px; margin: 0 auto 18px auto; display: flex; justify-content: space-between; align-items: center; }
 
-        .admin-brand { color: #d4af37; font-size: 13px; letter-spacing: 3px; font-weight: 700; }
+        .admin-brand { display: flex; align-items: center; gap: 10px; color: #d4af37; font-size: 13px; letter-spacing: 2px; font-weight: 700; text-decoration: none; }
+
+        .admin-brand-mark { flex: 0 0 70px; width: 70px; height: 44px; background: url('/static/images/westminster-logo.jpg') center top / 124px 78px no-repeat; }
+
+        .admin-brand-copy { font-family: Georgia, serif; line-height: 1.25; }
+
+        @media(max-width: 600px) { .admin-topbar { align-items: flex-start; flex-direction: column; gap: 12px; } }
 
         .admin-actions { display: flex; align-items: center; gap: 14px; }
 
@@ -78,7 +84,10 @@
 
 <div class="admin-topbar">
 
-    <div class="admin-brand">SPEED-SHIPPING AND SECURITY COMPANY</div>
+    <a class="admin-brand" href="{{ url_for('home') }}" aria-label="Westminster Vaults and Investment LTD home">
+        <span class="admin-brand-mark" aria-hidden="true"></span>
+        <span class="admin-brand-copy">Westminster<br>Vaults and Investment LTD</span>
+    </a>
 
     <div class="admin-actions">
 
