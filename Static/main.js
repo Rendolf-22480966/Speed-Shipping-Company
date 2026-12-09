@@ -73,7 +73,7 @@
   // ---- Footer year ----
   function setFooterYear() {
     var el = document.getElementById('footerYear');
-    if (el) el.textContent = new Date().getFullYear();
+    if (el) el.textContent = '2005';
   }
 
   // ---- Live adverts carousel ----

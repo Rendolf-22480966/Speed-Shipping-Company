@@ -156,7 +156,7 @@ def service_detail(slug):
         service=service,
         slug=slug,
         related=related_items,
-        year=datetime.now().year,
+        year=2005,
     )
 
 
