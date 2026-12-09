@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ url_for('static', filename='tracking.css') }}?v=17">
+    <link rel="stylesheet" href="{{ url_for('static', filename='tracking.css') }}?v=18">
 </head>
 <body class="track-page{% if vault %} vault-client-page{% endif %}">
 
@@ -26,9 +26,11 @@
         </a>
         <nav class="track-nav">
             <a href="{{ url_for('home') }}">Home</a>
+            {% if vault %}<a href="{{ url_for('track') }}">New lookup</a>{% endif %}
         </nav>
     </header>
 
+    {% if not vault %}
     <section class="track-search-shell" aria-labelledby="trackSearchTitle">
         <div class="track-search-bar">
             <div class="track-search-copy">
@@ -53,119 +55,218 @@
             </form>
         </div>
     </section>
-
-    {% if vault %}
-    <section class="vault-hero" aria-label="Secure vault custody">
-        <div class="vault-hero-bg"></div>
-        <div class="vault-gold-stack" aria-hidden="true">
-            <span class="vault-gold-bar"></span>
-            <span class="vault-gold-bar"></span>
-            <span class="vault-gold-bar"></span>
-            <span class="vault-gold-bar vault-gold-bar--small"></span>
-        </div>
-        <div class="vault-hero-content">
-            <p class="vault-hero-eyebrow">Westminster Vaults and Investment LTD</p>
-            <h1 class="vault-hero-title">Secure Vault Custody Ledger</h1>
-            <p class="vault-hero-sub">Client safe-keeping record · Accredited bullion depository</p>
-            <div class="vault-hero-meta">
-                <span>Reference <strong>{{ vault.tracking_code }}</strong></span>
-                <span>Vault <strong>{{ vault.vault_number }}</strong></span>
-            </div>
-        </div>
-    </section>
     {% endif %}
 
     <main class="track-main">
         {% if vault %}
-        <div id="vaultLedger" class="vault-ledger">
-            <div class="vault-ledger-header">
+        <article id="vaultLedger" class="vault-statement">
+            <header class="vault-statement-header">
                 <div>
-                    <p class="vault-ledger-eyebrow">Confidential client record</p>
-                    <h2>Vault Deposit Ledger</h2>
-                    <p class="vault-ledger-ref">Ledger ref. {{ vault.ledger_reference }}</p>
+                    <p class="vault-overline">Private vault statement</p>
+                    <h1>Vault custody ledger</h1>
+                    <p class="vault-statement-subtitle">Client safe-keeping record · Accredited bullion depository</p>
+                    <p class="vault-ledger-reference">Ledger reference <strong></strong></p>
                 </div>
-                <div class="vault-status-badge vault-status-badge--{{ vault.account_status_class or 'active' }}">
-                    {{ vault.account_status }}
+                <div class="vault-account-status">
+                    <span>Account status</span>
+                    <strong class="vault-status-badge"></strong>
                 </div>
+            </header>
+
+            <section class="vault-summary-grid" aria-label="Account summary">
+                <article class="vault-summary-card vault-summary-card--asset">
+                    <span>Asset in custody</span>
+                    <strong></strong>
+                    <small></small>
+                </article>
+                <article class="vault-summary-card">
+                    <span>Clearance assessment</span>
+                    <strong></strong>
+                    <small></small>
+                </article>
+                <article class="vault-summary-card">
+                    <span>Payment recorded</span>
+                    <strong></strong>
+                    <small></small>
+                </article>
+                <article class="vault-summary-card vault-summary-card--balance">
+                    <span>Clearance balance due</span>
+                    <strong></strong>
+                    <small></small>
+                </article>
+            </section>
+
+            <section class="vault-statement-section" aria-labelledby="vaultActivityTitle">
+                <div class="vault-section-heading">
+                    <div>
+                        <p class="vault-overline">Financial activity</p>
+                        <h2 id="vaultActivityTitle">Clearance ledger</h2>
+                    </div>
+                    <span class="vault-section-reference"></span>
+                </div>
+                <div class="vault-table-scroll" role="region" aria-label="Clearance ledger entries" tabindex="0">
+                    <table class="vault-activity-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Date</th>
+                                <th scope="col">Entry</th>
+                                <th scope="col">Reference</th>
+                                <th scope="col" class="vault-number">Charge</th>
+                                <th scope="col" class="vault-number">Payment</th>
+                                <th scope="col" class="vault-number">Balance due</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td></td><td></td><td></td><td class="vault-number"></td><td class="vault-number"></td><td class="vault-number"></td>
+                            </tr>
+                            <tr>
+                                <td></td><td></td><td></td><td class="vault-number"></td><td class="vault-number"></td><td class="vault-number"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <div class="vault-detail-grid">
+                <section class="vault-statement-section" aria-labelledby="vaultAssetsTitle">
+                    <div class="vault-section-heading">
+                        <div>
+                            <p class="vault-overline">Inventory</p>
+                            <h2 id="vaultAssetsTitle">Holdings register</h2>
+                        </div>
+                    </div>
+                    <div class="vault-table-scroll" role="region" aria-label="Bullion bar register" tabindex="0">
+                        <table class="vault-activity-table vault-bar-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Bar serial</th>
+                                    <th scope="col">Refiner / brand</th>
+                                    <th scope="col" class="vault-number">Gross weight</th>
+                                    <th scope="col" class="vault-number">Assay</th>
+                                    <th scope="col" class="vault-number">Fine weight</th>
+                                    <th scope="col">Manufactured</th>
+                                    <th scope="col" class="vault-number">Custody value</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for bar in vault.bar_inventory %}
+                                    <tr>
+                                        <td class="vault-reference-cell"></td>
+                                        <td></td>
+                                        <td class="vault-number"></td>
+                                        <td class="vault-number"></td>
+                                        <td class="vault-number"></td>
+                                        <td></td>
+                                        <td class="vault-number"></td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <dl class="vault-record-list">
+                        <div><dt>Asset</dt><dd></dd></div>
+                        <div><dt>Classification</dt><dd></dd></div>
+                        <div><dt>Quantity / weight</dt><dd></dd></div>
+                        <div><dt>Date deposited</dt><dd></dd></div>
+                        <div><dt>Purpose</dt><dd></dd></div>
+                        <div><dt>Valuation reference</dt><dd></dd></div>
+                    </dl>
+                </section>
+
+                <section class="vault-statement-section" aria-labelledby="vaultCustodyTitle">
+                    <div class="vault-section-heading">
+                        <div>
+                            <p class="vault-overline">Physical custody</p>
+                            <h2 id="vaultCustodyTitle">Vault record</h2>
+                        </div>
+                    </div>
+                    <dl class="vault-record-list">
+                        <div><dt>Vault number</dt><dd></dd></div>
+                        <div><dt>Custody location</dt><dd></dd></div>
+                        <div><dt>Insurance coverage</dt><dd></dd></div>
+                        <div><dt>Membership</dt><dd></dd></div>
+                        <div><dt>Monthly custody charge</dt><dd></dd></div>
+                        <div><dt>Assigned agent</dt><dd><span class="vault-inline-reference"></span></dd></div>
+                    </dl>
+                </section>
             </div>
 
-            <div class="vault-asset-banner">
-                <div class="vault-asset-icon" aria-hidden="true">
-                    <span class="vault-gold-bar vault-gold-bar--ledger"></span>
-                    <span class="vault-gold-bar vault-gold-bar--ledger"></span>
-                    <span class="vault-gold-bar vault-gold-bar--ledger"></span>
+            <section class="vault-statement-section vault-custody-section" aria-labelledby="vaultHistoryTitle">
+                <div class="vault-section-heading">
+                    <div>
+                        <p class="vault-overline">Chain of custody</p>
+                        <h2 id="vaultHistoryTitle">Custody history</h2>
+                    </div>
+                    <span class="vault-section-reference"></span>
                 </div>
-                <div>
-                    <p class="vault-asset-label">Custody asset on file</p>
-                    <h3>{{ vault.item_deposited }}</h3>
-                    <p class="vault-asset-meta">{{ vault.item_class }} · {{ vault.item_weight }} · {{ vault.deposit_purpose }}</p>
-                </div>
-                <div class="vault-asset-value">
-                    <span>Valuation reference</span>
-                    <strong>{{ vault.valuation_reference }}</strong>
-                </div>
+                <ol class="vault-custody-timeline">
+                    {% for event in vault.custody_events %}
+                    <li>
+                        <span class="vault-custody-marker" aria-hidden="true"></span>
+                        <div class="vault-custody-event">
+                            <div class="vault-custody-event-heading">
+                                <h3>Custody event entry</h3>
+                                <span>Entry fields</span>
+                            </div>
+                            <div class="vault-custody-fields">
+                                <div><span>Date</span><strong></strong></div>
+                                <div><span>Time</span><strong></strong></div>
+                                <div><span>Event</span><strong></strong></div>
+                                <div><span>From location</span><strong></strong></div>
+                                <div><span>To location</span><strong></strong></div>
+                                <div><span>Custodian</span><strong></strong></div>
+                                <div><span>Reference</span><strong></strong></div>
+                                <div><span>Seal number</span><strong></strong></div>
+                                <div class="vault-custody-fields--wide"><span>Notes</span><strong></strong></div>
+                            </div>
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ol>
+            </section>
+
+            <div class="vault-detail-grid">
+                <section class="vault-statement-section" aria-labelledby="vaultPartiesTitle">
+                    <div class="vault-section-heading">
+                        <div>
+                            <p class="vault-overline">Registered parties</p>
+                            <h2 id="vaultPartiesTitle">Account details</h2>
+                        </div>
+                    </div>
+                    <dl class="vault-record-list">
+                        <div><dt>Depositor</dt><dd><small></small></dd></div>
+                        <div><dt>Registered next of kin</dt><dd><small></small></dd></div>
+                    </dl>
+                </section>
+
+                <section class="vault-statement-section" aria-labelledby="vaultPaymentRefTitle">
+                    <div class="vault-section-heading">
+                        <div>
+                            <p class="vault-overline">Payment record</p>
+                            <h2 id="vaultPaymentRefTitle">Initial payment reference</h2>
+                        </div>
+                    </div>
+                    <dl class="vault-record-list">
+                        <div><dt>Date</dt><dd></dd></div>
+                        <div><dt>Source</dt><dd></dd></div>
+                        <div><dt>Receipt number</dt><dd></dd></div>
+                        <div><dt>Amount</dt><dd></dd></div>
+                    </dl>
+                </section>
             </div>
 
-            <div class="vault-ledger-grid">
-                <div class="vault-ledger-section">
-                    <h4>Account &amp; transaction</h4>
-                    <div class="vault-ledger-rows">
-                        <div class="vault-row"><span>Tracking code</span><strong>{{ vault.tracking_code }}</strong></div>
-                        <div class="vault-row"><span>Transaction code</span><strong>{{ vault.transaction_code }}</strong></div>
-                        <div class="vault-row"><span>Membership type</span><strong>{{ vault.membership_type }}</strong></div>
-                        <div class="vault-row"><span>Date of deposit</span><strong>{{ vault.deposit_date }}</strong></div>
-                        <div class="vault-row"><span>Purpose of deposit</span><strong>{{ vault.deposit_purpose }}</strong></div>
-                        <div class="vault-row"><span>Monthly custody charge</span><strong>{{ vault.monthly_charge }}</strong></div>
-                    </div>
+            <footer class="vault-statement-footer">
+                <div class="vault-record-assurance">
+                    <p>This ledger is an official custody record issued by Westminster Vaults and Investment LTD. Access is encrypted and audit-logged under accredited clearing standards.</p>
+                    <p>Last verified: <strong></strong></p>
                 </div>
-
-                <div class="vault-ledger-section">
-                    <h4>Depositor &amp; beneficiary</h4>
-                    <div class="vault-ledger-rows">
-                        <div class="vault-row"><span>Name of depositor</span><strong>{{ vault.depositor_name }}</strong></div>
-                        <div class="vault-row vault-row--sub"><span></span><em>{{ vault.depositor_title }}</em></div>
-                        <div class="vault-row"><span>Next of kin</span><strong>{{ vault.next_of_kin }}</strong></div>
-                        <div class="vault-row vault-row--sub"><span></span><em>{{ vault.next_of_kin_title }}</em></div>
-                    </div>
+                <div class="vault-footer-references">
+                    <span>Tracking reference <strong></strong></span>
+                    <span>Statement reference <strong></strong></span>
                 </div>
-
-                <div class="vault-ledger-section">
-                    <h4>Vault custody &amp; insurance</h4>
-                    <div class="vault-ledger-rows">
-                        <div class="vault-row"><span>Vault number</span><strong>{{ vault.vault_number }}</strong></div>
-                        <div class="vault-row"><span>Custody location</span><strong>{{ vault.custody_location }}</strong></div>
-                        <div class="vault-row"><span>Insurance coverage</span><strong>{{ vault.insurance }}</strong></div>
-                        <div class="vault-row"><span>Assigned agent</span><strong>{{ vault.agent_name }}</strong></div>
-                        <div class="vault-row"><span>Agent ID</span><strong>{{ vault.agent_id }}</strong></div>
-                        <div class="vault-row"><span>Account holding status</span><strong class="vault-text-warn">{{ vault.account_status }}</strong></div>
-                    </div>
-                </div>
-
-                <div class="vault-ledger-section">
-                    <h4>Financial clearance</h4>
-                    <div class="vault-ledger-rows">
-                        <div class="vault-row"><span>Clearance assessment (120kg gold)</span><strong>{{ vault.clearance_assessment or '£20,375.00' }}</strong></div>
-                        <div class="vault-row"><span>Outstanding clearance balance</span><strong class="vault-text-warn">{{ vault.outstanding_clearance_fee }}</strong></div>
-                        <div class="vault-row"><span>Valuation reference</span><strong>{{ vault.valuation_reference }}</strong></div>
-                        <div class="vault-row vault-row--divider" aria-hidden="true"></div>
-                        <div class="vault-row"><span>Latest payment received</span><strong>{{ vault.recent_payment_date }}</strong></div>
-                        <div class="vault-row"><span>Payment amount</span><strong class="vault-text-ok">{{ vault.recent_payment_amount }}</strong></div>
-                        <div class="vault-row"><span>Mode of payment</span><strong>{{ vault.recent_payment_mode }}</strong></div>
-                        <div class="vault-row vault-row--sub"><span></span><em>{{ vault.recent_payment_source }}</em></div>
-                        <div class="vault-row"><span>Receipt number</span><strong>{{ vault.receipt_number }}</strong></div>
-                        <div class="vault-row vault-row--divider" aria-hidden="true"></div>
-                        <div class="vault-row"><span>Initial payment record</span><strong>{{ vault.initial_payment_date or vault.recent_payment_date }}</strong></div>
-                        <div class="vault-row vault-row--sub"><span></span><em>{{ vault.initial_payment_source or vault.recent_payment_source }}</em></div>
-                        <div class="vault-row"><span>Initial receipt no.</span><strong>{{ vault.initial_receipt_number or vault.receipt_number }}</strong></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="vault-ledger-footer">
-                <p>This ledger is an official custody record issued by Westminster Vaults and Investment LTD. Access is encrypted and audit-logged under accredited clearing standards.</p>
-                <p class="track-sync-line">Last verified: <span>{{ vault.last_verified or 'Verified' }}</span></p>
-            </div>
-        </div>
+            </footer>
+        </article>
 
         {% elif tracking_not_found %}
         <div class="track-not-found" role="status">
@@ -289,9 +390,11 @@
         {% endif %}
     </main>
 
+    {% if not vault %}
     <footer class="track-footer">
         <a href="{{ url_for('home') }}">&larr; Return to homepage</a>
     </footer>
+    {% endif %}
 
     <script>
         (function () {
