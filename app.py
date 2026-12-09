@@ -198,6 +198,18 @@ def track():
     )
 
 
+@app.route('/track/loading')
+def track_loading():
+    code = request.args.get('code', '').strip().upper()
+    if not code:
+        return redirect(url_for('track'))
+    return render_template(
+        'track_loading.html',
+        code=code,
+        ledger_url=url_for('track', code=code),
+    )
+
+
 @app.route('/api/vault/<code>', methods=['GET'])
 def api_get_vault(code):
     if not _can_view_tracking():

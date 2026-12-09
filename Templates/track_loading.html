@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a1628">
+    <title>Preparing Your Ledger &middot; Westminster Vaults and Investment LTD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='tracking.css') }}?v=17">
+    <noscript><meta http-equiv="refresh" content="7;url={{ ledger_url }}"></noscript>
+</head>
+<body class="track-page track-loading-page">
+    <header class="track-header">
+        <a href="{{ url_for('home') }}" class="track-logo" aria-label="Westminster Vaults and Investment LTD home">
+            <span class="track-brand-mark" aria-hidden="true"></span>
+            <span class="track-brand-copy"><strong>Westminster</strong><span>Vaults and Investment LTD</span></span>
+        </a>
+        <nav class="track-nav"><a href="{{ url_for('home') }}">Home</a></nav>
+    </header>
+
+    <main class="track-loading-main">
+        <section class="track-loading-card" aria-labelledby="loadingTitle">
+            <div class="track-loading-mark" aria-hidden="true">
+                <span class="track-loading-orbit"></span>
+                <span class="track-loading-core">W</span>
+            </div>
+            <p class="track-loading-eyebrow">Secure custody lookup</p>
+            <h1 id="loadingTitle">Preparing your custody ledger</h1>
+            <p class="track-loading-intro">We’re bringing together the available route and shipment details for your reference.</p>
+
+            <div class="track-loading-reference">
+                <span>Tracking reference</span>
+                <strong>{{ code }}</strong>
+            </div>
+
+            <div class="track-loading-progress" id="loadingProgress" role="progressbar" aria-label="Preparing tracking details" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <span id="loadingProgressFill"></span>
+            </div>
+            <p class="track-loading-status" id="loadingStatus" role="status" aria-live="polite">Locating your tracking reference</p>
+
+            <ol class="track-loading-steps" aria-hidden="true">
+                <li class="is-current" id="loadingStepOne"><span></span>Locate reference</li>
+                <li id="loadingStepTwo"><span></span>Prepare details</li>
+                <li id="loadingStepThree"><span></span>Open ledger</li>
+            </ol>
+            <noscript><p class="track-loading-fallback">JavaScript is unavailable. Your ledger will open automatically shortly.</p></noscript>
+        </section>
+    </main>
+
+    <footer class="track-loading-footer">Westminster Vaults and Investment LTD</footer>
+
+    <script>
+        (function () {
+            var ledgerUrl = {{ ledger_url|tojson }};
+            var duration = 6000;
+            var startedAt = performance.now();
+            var fill = document.getElementById('loadingProgressFill');
+            var progress = document.getElementById('loadingProgress');
+            var status = document.getElementById('loadingStatus');
+            var steps = [
+                document.getElementById('loadingStepOne'),
+                document.getElementById('loadingStepTwo'),
+                document.getElementById('loadingStepThree')
+            ];
+            var messages = [
+                'Locating your tracking reference',
+                'Preparing available journey details',
+                'Opening your custody ledger'
+            ];
+            var currentStep = -1;
+
+            function advance(now) {
+                var elapsed = now - startedAt;
+                var amount = Math.min(elapsed / duration, 1);
+                var smoothAmount = amount * amount * (3 - 2 * amount);
+                var percent = Math.round(smoothAmount * 100);
+                var nextStep = amount < 0.34 ? 0 : (amount < 0.72 ? 1 : 2);
+
+                fill.style.width = percent + '%';
+                progress.setAttribute('aria-valuenow', String(percent));
+                if (nextStep !== currentStep) {
+                    currentStep = nextStep;
+                    status.textContent = messages[nextStep];
+                    steps.forEach(function (step, index) {
+                        step.classList.toggle('is-complete', index < nextStep);
+                        step.classList.toggle('is-current', index === nextStep);
+                    });
+                }
+
+                if (amount >= 1) {
+                    document.body.classList.add('track-loading-page--leaving');
+                    window.setTimeout(function () { window.location.replace(ledgerUrl); }, 240);
+                    return;
+                }
+                window.requestAnimationFrame(advance);
+            }
+
+            window.requestAnimationFrame(advance);
+        }());
+    </script>
+</body>
+</html>

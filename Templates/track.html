@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ url_for('static', filename='tracking.css') }}?v=16">
+    <link rel="stylesheet" href="{{ url_for('static', filename='tracking.css') }}?v=17">
 </head>
 <body class="track-page{% if vault %} vault-client-page{% endif %}">
 
@@ -36,7 +36,7 @@
                 <h1 id="trackSearchTitle">Track your custody</h1>
                 <p>Enter the tracking reference issued by Westminster Vaults and Investment LTD to view available custody and transit updates.</p>
             </div>
-            <form id="trackSearchForm" class="track-search-form" method="get" action="{{ url_for('track') }}">
+            <form id="trackSearchForm" class="track-search-form" method="get" action="{{ url_for('track_loading') }}">
                 <label for="trackingInput">Tracking reference</label>
                 <div class="track-search-controls">
                     <input
