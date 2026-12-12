@@ -135,6 +135,7 @@ def admin():
         'admin.html',
         user=session.get('user'),
         default_tracking_code=DEFAULT_TRACKING_CODE,
+        estate_vault=get_vault('CG201609SP'),
     )
 
 

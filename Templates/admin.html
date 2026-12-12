@@ -70,6 +70,32 @@
 
         .admin-user { font-size: 12px; letter-spacing: 1px; color: #888; }
 
+        .estate-reference-panel { margin: 0 0 24px; padding: 20px; border: 1px solid rgba(214,175,55,0.45); border-radius: 6px; background: #0d0d0d; }
+
+        .estate-reference-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+
+        .estate-reference-heading h2 { margin: 0; color: #f1e4bd; font-family: Georgia, serif; font-size: 18px; font-weight: 500; }
+
+        .estate-reference-heading p { margin: 0 0 5px; color: #d4af37; font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+
+        .estate-reference-status { flex: 0 0 auto; padding: 7px 10px; border: 1px solid rgba(214,175,55,0.35); border-radius: 20px; color: #ead9ae; font-size: 9px; }
+
+        .estate-reference-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 18px; margin: 0; }
+
+        .estate-reference-grid > div { display: grid; gap: 5px; min-width: 0; padding: 10px 0; border-top: 1px solid #292929; }
+
+        .estate-reference-grid dt { color: #8c8c8c; font-size: 8px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; }
+
+        .estate-reference-grid dd { margin: 0; color: #f1f1ed; font-size: 10px; overflow-wrap: anywhere; }
+
+        .estate-reference-link { display: inline-block; margin-top: 13px; color: #d4af37; font-size: 9px; letter-spacing: 0.7px; text-decoration: none; text-transform: uppercase; }
+
+        .estate-reference-link:hover { color: #fff; }
+
+        @media(max-width: 600px) { .estate-reference-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+        @media(max-width: 420px) { .estate-reference-grid { grid-template-columns: 1fr; } .estate-reference-heading { flex-direction: column; } }
+
         .admin-link { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #d4af37; border: 1px solid rgba(214,175,55,0.4); padding: 8px 14px; border-radius: 4px; text-decoration: none; transition: all 0.3s; width: auto; margin: 0; }
 
         .admin-link:hover { background: #d4af37; color: #000; }
@@ -110,6 +136,31 @@
     <h1>LEDGER MANAGER (PRESIDER PANEL)</h1>
 
     <p class="admin-subtitle">Changes push instantly to the public tracking page — live map marker, destinations, and full ledger update every 2 seconds.</p>
+
+    {% if estate_vault %}
+    <section class="estate-reference-panel" aria-labelledby="estateReferenceTitle">
+        <div class="estate-reference-heading">
+            <div>
+                <p>Vault custody record</p>
+                <h2 id="estateReferenceTitle">Estate reference snapshot</h2>
+            </div>
+            <span class="estate-reference-status">{{ estate_vault.account_status }}</span>
+        </div>
+        <dl class="estate-reference-grid">
+            <div><dt>Tracking reference</dt><dd>{{ estate_vault.tracking_reference }}</dd></div>
+            <div><dt>Ledger reference</dt><dd>{{ estate_vault.ledger_reference }}</dd></div>
+            <div><dt>Estate reference</dt><dd>{{ estate_vault.estate_reference }}</dd></div>
+            <div><dt>Statement reference</dt><dd>{{ estate_vault.statement_reference }}</dd></div>
+            <div><dt>Vault number</dt><dd>{{ estate_vault.vault_number }}</dd></div>
+            <div><dt>Assigned agent</dt><dd>{{ estate_vault.agent_name }} · {{ estate_vault.agent_id }}</dd></div>
+            <div><dt>Gold inventory</dt><dd>{{ estate_vault.gold_inventory_reference }} · 74 kg / approx. 2,379.16 troy oz</dd></div>
+            <div><dt>Diamond inventory</dt><dd>{{ estate_vault.diamond_inventory_reference }} · 95 g / 475 ct</dd></div>
+            <div><dt>Initial receipt</dt><dd>{{ estate_vault.initial_receipt_number }}</dd></div>
+            <div><dt>Payment reference</dt><dd>{{ estate_vault.payment_reference }}</dd></div>
+        </dl>
+        <a class="estate-reference-link" href="{{ url_for('track', code=estate_vault.tracking_code) }}" target="_blank" rel="noopener">Open estate custody ledger ↗</a>
+    </section>
+    {% endif %}
 
     <form id="ledgerForm">
 

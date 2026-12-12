@@ -1660,6 +1660,29 @@
     color: #8a5524;
 }
 
+.vault-statement .vault-status-badge--pending {
+    border-color: #ead9ae;
+    background: #fcf6e8;
+    color: #785c20;
+}
+
+.vault-print-button {
+    justify-self: end;
+    margin-top: 4px;
+    padding: 9px 12px;
+    border: 1px solid #d8c79f;
+    border-radius: 5px;
+    background: #fff;
+    color: #755a24;
+    cursor: pointer;
+    font: 600 9px 'Montserrat', sans-serif;
+    letter-spacing: 0.45px;
+}
+
+.vault-print-button:hover {
+    background: #fbf7ee;
+}
+
 .vault-summary-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1693,6 +1716,8 @@
     font-variant-numeric: tabular-nums;
     font-weight: 600;
     letter-spacing: -0.4px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
 }
 
 .vault-summary-card > small {
@@ -1723,6 +1748,45 @@
     width: min(68%, 120px);
     min-height: 1em;
     border-bottom: 1px solid #edf0f1;
+}
+
+.vault-identification-section {
+    background: rgba(255, 255, 255, 0.78);
+}
+
+.vault-identification-grid,
+.vault-settlement-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 20px;
+    margin: 0;
+}
+
+.vault-identification-grid > div,
+.vault-settlement-grid > div {
+    display: grid;
+    min-width: 0;
+    gap: 7px;
+    padding: 12px 0;
+    border-top: 1px solid #e7ebee;
+}
+
+.vault-identification-grid dt,
+.vault-settlement-grid dt {
+    color: #7c8895;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.55px;
+    text-transform: uppercase;
+}
+
+.vault-identification-grid dd,
+.vault-settlement-grid dd {
+    min-width: 0;
+    min-height: 1.2em;
+    width: min(88%, 200px);
+    margin: 0;
+    border-bottom: 1px solid #e5e9ec;
 }
 
 .vault-statement-section {
@@ -1850,7 +1914,123 @@
 }
 
 .vault-bar-table {
-    min-width: 900px;
+    min-width: 1120px;
+}
+
+.vault-diamond-table {
+    min-width: 740px;
+}
+
+.vault-asset-register-section {
+    background: rgba(255, 255, 255, 0.58);
+}
+
+.vault-asset-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 20px;
+}
+
+.vault-asset-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #e1e5e8;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 8px 24px rgba(30, 45, 62, 0.045);
+}
+
+.vault-asset-card-heading {
+    display: grid;
+    gap: 5px;
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid #e8ebed;
+    background: #fff;
+}
+
+.vault-asset-card-heading .vault-overline {
+    margin: 0;
+}
+
+.vault-asset-card-heading h3 {
+    margin: 0;
+    color: #1d2c3e;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.vault-asset-card-heading > span {
+    color: #8994a0;
+    font-size: 9px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+}
+
+.vault-asset-card .vault-table-scroll {
+    border: 0;
+    border-radius: 0;
+}
+
+.vault-record-list--compact {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 18px;
+    padding: 0 18px 12px;
+}
+
+.vault-record-list--compact > div {
+    grid-template-columns: 1fr;
+    gap: 5px;
+    padding: 9px 0;
+}
+
+.vault-valuation-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-top: 18px;
+    padding: 16px 18px;
+    border: 1px solid #e8dfc9;
+    border-radius: 8px;
+    background: rgba(253, 251, 245, 0.94);
+}
+
+.vault-valuation-summary > div {
+    display: grid;
+    gap: 6px;
+}
+
+.vault-valuation-summary > div > span {
+    color: #7c8895;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+}
+
+.vault-valuation-summary strong:empty {
+    display: block;
+    width: min(70vw, 220px);
+    min-height: 1.3em;
+    border-bottom: 1px solid #dfd3b3;
+}
+
+.vault-valuation-summary strong {
+    color: #8a641e;
+    font-size: 18px;
+    font-variant-numeric: tabular-nums;
+}
+
+.vault-valuation-summary p {
+    max-width: 430px;
+    margin: 0;
+    color: #7b8793;
+    font-size: 9px;
+    line-height: 1.6;
+    text-align: right;
 }
 
 .vault-custody-section {
@@ -2063,6 +2243,131 @@
     font-weight: 400;
 }
 
+.vault-agent-profile {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-top: 17px;
+    padding: 17px;
+    border: 1px solid #e4e8ea;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.92);
+}
+
+.vault-agent-monogram,
+.vault-bank-monogram {
+    display: grid;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border: 1px solid #e5d5ae;
+    border-radius: 50%;
+    background: #fbf7ed;
+    color: #8a6a2c;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.vault-agent-copy {
+    flex: 1;
+    min-width: 0;
+}
+
+.vault-agent-copy .vault-overline {
+    margin: 0 0 4px;
+}
+
+.vault-agent-copy h3 {
+    margin: 0;
+    color: #1d2c3e;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.vault-agent-copy > p:not(.vault-overline) {
+    margin: 4px 0 12px;
+    color: #778493;
+    font-size: 9px;
+}
+
+.vault-agent-copy dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 16px;
+    margin: 0;
+}
+
+.vault-agent-copy dl > div {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+}
+
+.vault-agent-copy dt,
+.vault-bank-reference > div:last-child > span {
+    color: #87929e;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.65px;
+    text-transform: uppercase;
+}
+
+.vault-agent-copy dd {
+    margin: 0;
+    color: #344357;
+    font-size: 9px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.vault-bank-reference {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-top: 16px;
+    padding: 13px 15px;
+    border: 1px solid #e4e8ea;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.92);
+}
+
+.vault-bank-monogram {
+    border-radius: 7px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+}
+
+.vault-bank-reference > div:last-child {
+    display: grid;
+    gap: 4px;
+}
+
+.vault-bank-reference strong {
+    color: #24354a;
+    font-size: 12px;
+}
+
+.vault-bank-reference small {
+    color: #778493;
+    font-size: 9px;
+}
+
+.vault-bank-reference a {
+    color: #80632d;
+    text-decoration-color: #d7c59e;
+}
+
+.vault-project-record-note {
+    margin: 8px 0 0;
+    color: #86909a;
+    font-size: 8px;
+    font-style: italic;
+    line-height: 1.5;
+}
+
 .vault-inline-reference {
     display: inline-block;
     margin-left: 4px;
@@ -2070,6 +2375,60 @@
     font-family: Consolas, 'Courier New', monospace;
     font-size: 9px;
     font-weight: 400;
+}
+
+.vault-settlement-panel {
+    margin-top: 18px;
+    padding: 18px 20px 10px;
+    border: 1px solid #e2e5e8;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.92);
+}
+
+.vault-settlement-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 10px;
+}
+
+.vault-settlement-heading .vault-overline {
+    margin-bottom: 4px;
+}
+
+.vault-settlement-heading h3 {
+    margin: 0;
+    color: #1d2c3e;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.vault-settlement-heading > span {
+    color: #927334;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-align: right;
+}
+
+.vault-settlement-note {
+    margin: 8px 0 2px;
+    padding-top: 12px;
+    border-top: 1px solid #edf0f1;
+    color: #75818d;
+    font-size: 9px;
+    line-height: 1.65;
+}
+
+.vault-payment-note {
+    margin: 10px 0 0;
+    padding-top: 11px;
+    border-top: 1px solid #edf0f1;
+    color: #75818d;
+    font-size: 9px;
+    line-height: 1.65;
 }
 
 .vault-statement-footer {
@@ -2080,6 +2439,41 @@
     background: #f0f1ee;
     color: #7b8793;
     font-size: 9px;
+}
+
+.vault-certification-heading h2 {
+    margin: 0;
+    color: #1d2c3e;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.vault-certification-heading .vault-overline {
+    margin-bottom: 5px;
+}
+
+.vault-certification-copy {
+    display: grid;
+    gap: 8px;
+    max-width: 1100px;
+}
+
+.vault-certification-copy p {
+    margin: 0;
+    color: #6f7c89;
+    line-height: 1.65;
+}
+
+.vault-confidentiality-mark {
+    margin: 0;
+    padding-top: 12px;
+    border-top: 1px solid #e0e3e2;
+    color: #927334;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
 }
 
 .vault-record-assurance {
@@ -2158,6 +2552,16 @@
         padding: 16px 24px;
     }
 
+    .vault-identification-grid,
+    .vault-settlement-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 16px;
+    }
+
+    .vault-asset-grid {
+        grid-template-columns: 1fr;
+    }
+
     .vault-summary-card {
         min-height: 0;
         grid-template-columns: 1fr auto;
@@ -2205,6 +2609,15 @@
         padding: 15px 24px 18px;
     }
 
+    .vault-valuation-summary {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .vault-valuation-summary p {
+        text-align: left;
+    }
+
     .vault-record-assurance,
     .vault-footer-references {
         flex-direction: column;
@@ -2224,6 +2637,12 @@
     .vault-client-page .track-main {
         width: 100%;
         padding: 18px 10px 38px;
+    }
+
+    .vault-identification-grid,
+    .vault-settlement-grid,
+    .vault-record-list--compact {
+        grid-template-columns: 1fr;
     }
 
     .vault-summary-grid {
@@ -2278,5 +2697,110 @@
     .vault-statement-footer {
         padding-left: 16px;
         padding-right: 16px;
+    }
+
+    .vault-settlement-panel {
+        padding: 16px 14px 8px;
+    }
+
+    .vault-settlement-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .vault-settlement-heading > span {
+        text-align: left;
+    }
+
+    .vault-agent-profile {
+        padding: 14px;
+    }
+
+    .vault-agent-copy dl {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 12mm;
+    }
+
+    .vault-client-page {
+        min-height: 0;
+        background: #fff !important;
+        color: #182333 !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .vault-client-page .track-header,
+    .vault-print-button {
+        display: none !important;
+    }
+
+    .vault-client-page .track-main {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .vault-statement {
+        overflow: visible;
+    }
+
+    .vault-statement-header {
+        padding: 10mm 0 6mm;
+        background: #fff;
+    }
+
+    .vault-summary-grid,
+    .vault-statement-section,
+    .vault-detail-grid,
+    .vault-statement-footer {
+        padding-left: 0;
+        padding-right: 0;
+        background: #fff;
+    }
+
+    .vault-table-scroll {
+        overflow: visible;
+        border-color: #d8dde1;
+    }
+
+    .vault-activity-table,
+    .vault-bar-table,
+    .vault-diamond-table {
+        width: 100%;
+        min-width: 0;
+        table-layout: fixed;
+        font-size: 7pt;
+    }
+
+    .vault-activity-table th,
+    .vault-activity-table td {
+        padding: 5px 4px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .vault-asset-grid,
+    .vault-detail-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .vault-asset-card,
+    .vault-agent-profile,
+    .vault-bank-reference,
+    .vault-custody-timeline li,
+    .vault-statement-footer {
+        break-inside: avoid;
+        box-shadow: none;
+    }
+
+    .vault-custody-fields {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
