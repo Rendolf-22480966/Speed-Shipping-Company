@@ -66,6 +66,7 @@
                     <h1>Estate custody ledger</h1>
                     <p class="vault-statement-subtitle">Accredited bullion depository · Historical asset custody · Estate reconciliation</p>
                     <p class="vault-ledger-reference">Ledger reference <strong>{{ vault.ledger_reference }}</strong><span aria-hidden="true"> · </span>Estate reference <strong>{{ vault.estate_reference }}</strong></p>
+                    <p class="vault-project-record-note">{{ vault.project_record_notice }}</p>
                 </div>
                 <div class="vault-account-status">
                     <span>Account status</span>
@@ -227,8 +228,8 @@
                                 <div><dt>Depositor</dt><dd>{{ vault.depositor_name }}</dd></div>
                                 <div><dt>Deposit year</dt><dd>{{ vault.gold_deposit_year }}</dd></div>
                                 <div><dt>Declared gross weight</dt><dd>{{ vault.gold_gross_weight }}</dd></div>
-                                <div><dt>Reported Troy weight</dt><dd>{{ vault.reported_troy_weight }}</dd></div>
-                                <div><dt>Reported purity</dt><dd>{{ vault.gold_purity }}</dd></div>
+                                <div><dt>Troy weight</dt><dd>{{ vault.gold_troy_weight }}</dd></div>
+                                <div><dt>Declared purity</dt><dd>{{ vault.gold_purity }}</dd></div>
                                 <div><dt>Weight reconciliation</dt><dd>{{ vault.gold_reconciliation_note }}</dd></div>
                                 <div><dt>Indicative valuation</dt><dd>{{ vault.gold_valuation }}</dd></div>
                                 <div><dt>Valuation source</dt><dd>{{ vault.gold_valuation_source }}</dd></div>
@@ -270,8 +271,8 @@
                                 <div><dt>Depositor</dt><dd>{{ vault.depositor_name }}</dd></div>
                                 <div><dt>Deposit year</dt><dd>{{ vault.diamond_deposit_year }}</dd></div>
                                 <div><dt>Stone count</dt><dd>{{ vault.diamond_stone_count }}</dd></div>
-                                <div><dt>Reported individual weight</dt><dd>{{ vault.diamond_individual_weight }}</dd></div>
-                                <div><dt>Reported aggregate weight</dt><dd>{{ vault.diamond_aggregate_weight }}</dd></div>
+                                <div><dt>Individual weight</dt><dd>{{ vault.diamond_individual_weight }}</dd></div>
+                                <div><dt>Aggregate weight</dt><dd>{{ vault.diamond_aggregate_weight }}</dd></div>
                                 <div><dt>Weight reconciliation</dt><dd>{{ vault.diamond_reconciliation_note }}</dd></div>
                                 <div><dt>Indicative valuation</dt><dd>{{ vault.diamond_valuation }}</dd></div>
                                 <div><dt>Valuation status</dt><dd>{{ vault.diamond_valuation_status }}</dd></div>
@@ -339,7 +340,7 @@
                         <div><dt>Monthly rate at inception</dt><dd>{{ vault.initial_monthly_rate }}</dd></div>
                         <div><dt>Initial coverage period</dt><dd>{{ vault.initial_coverage_period }}</dd></div>
                         <div><dt>Additional asset entry</dt><dd>{{ vault.diamond_addition_year }}</dd></div>
-                        <div><dt>Reported current monthly charge</dt><dd>{{ vault.monthly_charge }}</dd></div>
+                        <div><dt>Current monthly charge</dt><dd>{{ vault.monthly_charge }}</dd></div>
                         <div><dt>Payment mode</dt><dd>{{ vault.recent_payment_mode }}</dd></div>
                         <div><dt>Payment source</dt><dd>{{ vault.initial_payment_source }}</dd></div>
                         <div><dt>Payment reference</dt><dd>{{ vault.payment_reference }}</dd></div>
@@ -357,7 +358,6 @@
                         </div>
                     </div>
                     <p class="vault-payment-note">{{ vault.initial_payment_note }}</p>
-                    <p class="vault-project-record-note">{{ vault.project_record_notice }}</p>
                 </section>
             </div>
 
@@ -437,9 +437,8 @@
                     <h2>Statement of Custody and Estate Reconciliation</h2>
                 </div>
                 <div class="vault-certification-copy">
-                    <p>This statement records the historical asset information, declared holdings, registered parties and financial reconciliation associated with the estate account.</p>
-                    <p>Reported information and financial obligations remain subject to review against original custody registers, contractual records, independent valuation documentation and applicable estate documents.</p>
-                    <p>Issuance of this statement alone does not complete an ownership transfer, asset release or final settlement.</p>
+                    <p>This project record summarizes custody details, declared holdings and account calculations for the sample estate scenario.</p>
+                    <p>Issuance of this record does not confirm ownership, liability, asset release or final settlement.</p>
                 </div>
                 <div class="vault-footer-references">
                     <span>Tracking reference <strong>{{ vault.tracking_reference }}</strong></span>

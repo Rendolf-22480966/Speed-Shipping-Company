@@ -89,8 +89,8 @@
         .estate-reference-grid dd { margin: 0; color: #f1f1ed; font-size: 10px; overflow-wrap: anywhere; }
 
         .estate-reference-link { display: inline-block; margin-top: 13px; color: #d4af37; font-size: 9px; letter-spacing: 0.7px; text-decoration: none; text-transform: uppercase; }
-
         .estate-reference-link:hover { color: #fff; }
+        .estate-reference-note { margin: 12px 0 0; color: #aaa; font-size: 10px; line-height: 1.5; }
 
         @media(max-width: 600px) { .estate-reference-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
@@ -153,11 +153,12 @@
             <div><dt>Statement reference</dt><dd>{{ estate_vault.statement_reference }}</dd></div>
             <div><dt>Vault number</dt><dd>{{ estate_vault.vault_number }}</dd></div>
             <div><dt>Assigned agent</dt><dd>{{ estate_vault.agent_name }} · {{ estate_vault.agent_id }}</dd></div>
-            <div><dt>Gold inventory</dt><dd>{{ estate_vault.gold_inventory_reference }} · 74 kg / approx. 2,379.16 troy oz</dd></div>
+            <div><dt>Gold inventory</dt><dd>{{ estate_vault.gold_inventory_reference }} · {{ estate_vault.historical_period_gold }} · 74 kg / approx. 2,379.16 troy oz</dd></div>
             <div><dt>Diamond inventory</dt><dd>{{ estate_vault.diamond_inventory_reference }} · 95 g / 475 ct</dd></div>
             <div><dt>Initial receipt</dt><dd>{{ estate_vault.initial_receipt_number }}</dd></div>
             <div><dt>Payment reference</dt><dd>{{ estate_vault.payment_reference }}</dd></div>
         </dl>
+        <p class="estate-reference-note">{{ estate_vault.project_record_notice }}</p>
         <a class="estate-reference-link" href="{{ url_for('track', code=estate_vault.tracking_code) }}" target="_blank" rel="noopener">Open estate custody ledger ↗</a>
     </section>
     {% endif %}
