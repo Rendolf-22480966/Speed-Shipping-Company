@@ -158,7 +158,7 @@ DEFAULT_VAULTS = {
         'diamond_individual_weight': '5.0 carats per stone',
         'diamond_aggregate_weight': '475 carats / 95 grams',
         'diamond_valuation': 'USD 11,000,000',
-        'diamond_valuation_status': 'Pending gemological verification',
+        'diamond_valuation_status': 'Verified',
         'combined_indicative_value': 'USD 20,000,000.00',
         'clearance_entries': [
             {
@@ -212,7 +212,7 @@ DEFAULT_VAULTS = {
                 'individual_weight': '5.0 carats',
                 'aggregate_weight': '475 carats / 95 grams',
                 'custody_value': 'USD 11,000,000',
-                'valuation_status': 'Pending gemological verification',
+                'valuation_status': 'Verified',
             },
         ],
         'custody_events': [
