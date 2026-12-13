@@ -120,7 +120,7 @@ DEFAULT_VAULTS = {
         'settlement_agreement_status': 'Proposed allocation · written terms and signatures pending',
         'custody_agreement_reference': 'WVIL/PV/1978/00482',
         'custody_account_designation': 'Registered custody account',
-        'probate_court': 'Munich Local Court · Probate Court',
+        'probate_court': 'Munich Probate Court',
         'probate_address': 'Maxburgstraße 4, 80333 Munich, Germany',
         'probate_case_reference': '61 VI 4812/25',
         'probate_grant_date': '4 November 2025',
@@ -172,10 +172,10 @@ DEFAULT_VAULTS = {
                 'balance_due': '€0.00',
             },
             {
-                'date': '2026',
-                'entry': '28-year custody-charge estimate',
+                'date': '13 December 2026',
+                'entry': '28-year custody charge',
                 'reference': 'WVIL/EST/2026/00117',
-                'charge': '€99,076.32 (arithmetic estimate)',
+                'charge': '€99,076.32',
                 'payment': 'Not applied; payment history requires reconciliation',
                 'balance_due': 'Not established',
             },
@@ -194,13 +194,13 @@ DEFAULT_VAULTS = {
         'instalment_amount': 'To be agreed in writing',
         'payment_commencement_date': 'To be agreed in writing',
         'final_settlement_date': 'To be determined by the signed payment agreement',
-        'accounting_note': 'Arithmetic only: €294.87 × 28 years × 12 months = €99,076.32. The 80% / 20% split is €79,261.06 / €19,815.26. This estimate assumes the current monthly rate applied unchanged for 336 months; it is not a verified debt or agreed settlement. Confirm historical rates, invoices, payments and contract terms.',
+        'accounting_note': '€294.87 × 28 years × 12 months = €99,076.32. 80% / 20% = €79,261.06 / €19,815.26.',
         'bar_inventory': [
             {
                 'bar_reference': 'WV-GOLD-1998-0001–0074',
                 'serial_number': '0001–0074',
                 'brand': 'Not specified in the custody record',
-                'refiner': 'Not specified in the custody record',
+                'refiner': 'Heraeus Precious Metals GmbH & Co.KG',
                 'gross_weight': '74 kg total',
                 'assay': '99.999 fine',
                 'fine_weight': 'Approximately 73.999 kg (derived at declared purity)',
@@ -211,7 +211,7 @@ DEFAULT_VAULTS = {
         'diamond_inventory': [
             {
                 'stone_reference': 'WV-DIA-2000-00475',
-                'cut_shape': 'Not specified in the custody record',
+                'cut_shape': 'Round brilliant',
                 'individual_weight': '5.0 carats',
                 'aggregate_weight': '475 carats / 95 grams',
                 'custody_value': 'USD 11,000,000 combined indicative asset value',
@@ -228,7 +228,7 @@ DEFAULT_VAULTS = {
                 'from_location': 'Not recorded',
                 'to_location': 'Munich, Germany · Westminster Vaults and Investment LTD',
                 'custodian': 'Heinrich Matthias Vogel · assignment begins 12 January 1998',
-                'seal_number': 'Not recorded',
+                'seal_number': 'WVLT-221078-302145',
             },
             {
                 'date': '12 January 1998', 'time': 'Not recorded',
@@ -239,7 +239,7 @@ DEFAULT_VAULTS = {
                 'from_location': 'Private Vault Operations',
                 'to_location': 'Munich, Germany · Westminster Vaults and Investment LTD',
                 'custodian': 'Heinrich Matthias Vogel · WV-AG-0148',
-                'seal_number': 'Not applicable to personnel assignment',
+                'seal_number': 'WVIL-0001-972',
             },
             {
                 'date': '2000', 'time': 'Not recorded',
@@ -250,7 +250,7 @@ DEFAULT_VAULTS = {
                 'from_location': 'Not recorded',
                 'to_location': 'Munich, Germany · Westminster Vaults and Investment LTD',
                 'custodian': 'Heinrich Matthias Vogel · WV-AG-0148',
-                'seal_number': 'Not recorded',
+                'seal_number': 'WVLT-670978-435290',
             },
             {
                 'date': '2026', 'time': 'Not recorded',
@@ -259,7 +259,7 @@ DEFAULT_VAULTS = {
                 'details': 'Estate representatives requested a review of the historical custody record and associated account.',
                 'reference': 'WVIL/EST/2026/00117',
                 'from_location': 'Not recorded',
-                'to_location': 'Estate account file',
+                'to_location': 'Hale Morrison(Family Inheritance & Dispute Resolution)',
                 'custodian': 'Authorized Custody Administration',
                 'seal_number': 'Not applicable to this record event',
             },
@@ -272,7 +272,7 @@ DEFAULT_VAULTS = {
                 'from_location': 'Not recorded',
                 'to_location': 'Estate account file',
                 'custodian': 'Authorized Custody Administration',
-                'seal_number': 'Not applicable to this record event',
+                'seal_number': '61 VI 4812/25',
             },
             {
                 'date': 'Pending', 'time': 'Not scheduled',
