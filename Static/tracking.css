@@ -2430,6 +2430,57 @@
     line-height: 1.65;
 }
 
+.vault-session-dialog {
+    width: min(390px, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
+    margin: auto;
+    padding: 22px;
+    border: 1px solid rgba(199, 157, 63, 0.72);
+    border-radius: 12px;
+    background: #102035;
+    color: #e8edf2;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.55);
+    font-family: 'Montserrat', sans-serif;
+}
+
+.vault-session-dialog::backdrop {
+    background: rgba(3, 10, 18, 0.76);
+    backdrop-filter: blur(2px);
+}
+
+.vault-session-dialog h2 {
+    margin: 0 0 10px;
+    color: #f0d48b;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 19px;
+    font-weight: 500;
+}
+
+.vault-session-dialog p {
+    margin: 0 0 18px;
+    color: #c4cfda;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.vault-session-dialog button {
+    min-width: 88px;
+    padding: 9px 16px;
+    border: 1px solid #c79d3f;
+    border-radius: 6px;
+    background: #c79d3f;
+    color: #102035;
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.vault-session-dialog button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
 .vault-statement-footer {
     display: grid;
     gap: 13px;

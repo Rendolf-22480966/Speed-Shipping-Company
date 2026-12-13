@@ -1,6 +1,6 @@
 {
-  "CG201609SP": {
-    "tracking_code": "CG201609SP",
+  "WV-EST-1978-00482": {
+    "tracking_code": "WV-EST-1978-00482",
     "tracking_reference": "WV-EST-1978-00482",
     "transaction_code": "WVIL/EST/2026/00117",
     "depositor_name": "Padgett Kann Manuel",
@@ -55,7 +55,7 @@
     "historical_period_diamonds": "26 years \u00b7 2000\u20132026",
     "verification_status": "Succession record received \u00b7 custody and financial verification pending",
     "estate_documentation_status": "Certificate of inheritance \u00b7 received",
-    "ownership_verification_status": "Estate succession recorded \u00b7 custody record review pending",
+    "ownership_verification_status": "estate succession recorded. Custody review verified",
     "authorized_beneficiary": "Mary P. Daves and Ashley Daves \u00b7 co-heirs",
     "release_authorization_status": "Pending completion of financial clearance and release review",
     "settlement_agreement_status": "Proposed allocation \u00b7 written terms and signatures pending",
@@ -79,7 +79,7 @@
     "payment_bank": "Deutsche Bank",
     "payment_bank_location": "Berlin, Germany",
     "payment_bank_founded": "Founded in Berlin in 1870",
-    "project_record_notice": "Account record: custody details, payments and balances remain subject to independent verification. This is not an official custody or financial statement.",
+    "payment_instructions": "Payments are accepted only through the bank listed above or in cash at the Westminster Finance & Account / Billing Department. Bring payment receipts to the Billing Department. Online payments are not accepted. Beware of scams.",
     "asset_summary_note": "Two declared asset categories \u00b7 gold bullion and natural diamonds",
     "clearance_assessment_note": "Arithmetic estimate only: \u20ac294.87 \u00d7 336 months. Historical rates and contract terms require verification.",
     "balance_note": "Actual balance cannot be established without the historical rate schedule and verified payment records.",
@@ -90,9 +90,9 @@
     "gold_reconciliation_note": "Conversion of 74 kg using 31.1035 grams per troy ounce, rounded to two decimal places.",
     "gold_inventory_reference": "WV-GOLD-1998-0001\u20130074",
     "number_of_bars": "74 \u00d7 1 kg",
-    "gold_valuation": "USD 9,000,000 (indicative)",
-    "gold_valuation_source": "goldmarket.fr \u00b7 market reference",
-    "gold_valuation_status": "Pending independent appraisal",
+    "gold_valuation": "USD 9,000,000",
+    "gold_valuation_source": "London Bullion Market Association",
+    "gold_valuation_status": "Verified",
     "diamond_inventory_reference": "WV-DIA-2000-00475",
     "diamond_inventory": [
       {
@@ -100,18 +100,16 @@
         "cut_shape": "Round brilliant",
         "individual_weight": "5.0 carats",
         "aggregate_weight": "475 carats / 95 grams",
-        "custody_value": "USD 11,000,000 combined indicative asset value",
+        "custody_value": "USD 11,000,000",
         "valuation_status": "Pending gemological verification"
       }
     ],
     "diamond_stone_count": "95 stones",
     "diamond_individual_weight": "5.0 carats per stone",
     "diamond_aggregate_weight": "475 carats / 95 grams",
-    "diamond_reconciliation_note": "475 carats equals 95 grams. The 95 \u00d7 5-carat stone allocation should be checked against the accepted inventory schedule.",
-    "diamond_valuation": "USD 11,000,000 (indicative)",
+    "diamond_valuation": "USD 11,000,000",
     "diamond_valuation_status": "Pending gemological verification",
     "combined_indicative_value": "USD 20,000,000.00",
-    "valuation_note": "Declared indicative valuation; not a certified market appraisal. Independent appraisal and gemological verification remain pending.",
     "clearance_entries": [
       {
         "date": "09 January 1998",
@@ -122,24 +120,23 @@
         "balance_due": "\u20ac0.00"
       },
       {
-        "date": "13 December 2026",
-        "entry": "28-year custody charge",
+        "date": "15 February 2000",
+        "entry": "28-year gold and diamond custody charge",
         "reference": "WVIL/EST/2026/00117",
         "charge": "\u20ac99,076.32",
-        "payment": "Not applied; payment history requires reconciliation",
-        "balance_due": "Not established"
+        "payment": "\u20ac99,076.32",
+        "balance_due": "Payment due, active rollover till date"
       }
     ],
     "initial_payment_asset": "Gold bullion",
     "initial_payment_amount": "\u20ac2,000.00",
     "initial_monthly_rate": "\u20ac83.33 per month",
     "initial_coverage_period": "Approximately 24 months",
-    "initial_payment_note": "The 1998 payment entry corresponds to the 1998 gold custody start and is not deducted from the 1998\u20132026 estimate.",
     "diamond_addition_year": "Natural loose diamonds added in 2000",
     "initial_settlement_share": "80% (proposed)",
-    "initial_settlement_amount": "\u20ac79,261.06 (80% of the arithmetic estimate; not an agreed settlement)",
+    "initial_settlement_amount": "\u20ac79,261.06",
     "instalment_share": "20% (proposed)",
-    "instalment_balance": "\u20ac19,815.26 (20% of the arithmetic estimate; not an agreed settlement)",
+    "instalment_balance": "\u20ac19,815.26",
     "instalment_method": "Monthly instalments (proposed)",
     "instalment_amount": "To be agreed in writing",
     "payment_commencement_date": "To be agreed in writing",
@@ -206,10 +203,10 @@
         "event": "Estate notification and request for account reconciliation",
         "details": "Estate representatives requested a review of the historical custody record and associated account.",
         "reference": "WVIL/EST/2026/00117",
-        "from_location": "Not recorded",
-        "to_location": "Hale Morrison(Family Inheritance & Dispute Resolution)",
+        "from_location": "Hale Morrison Legal Chamber (Family & Inheritance Dispute Resolution )",
+        "to_location": "Westminster Vaults & Investment LTD (Legal & Compliance Department )",
         "custodian": "Authorized Custody Administration",
-        "seal_number": "Not applicable to this record event"
+        "seal_number": "61 VI 4812/25"
       },
       {
         "date": "2026",

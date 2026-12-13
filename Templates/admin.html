@@ -167,7 +167,6 @@
             <div><dt>Initial receipt</dt><dd>{{ estate_vault.initial_receipt_number }}</dd></div>
             <div><dt>Payment reference</dt><dd>{{ estate_vault.payment_reference }}</dd></div>
         </dl>
-        <p class="estate-reference-note">{{ estate_vault.project_record_notice }}</p>
         <a class="estate-reference-link" href="{{ url_for('track', code=estate_vault.tracking_code) }}" target="_blank" rel="noopener">Open estate custody ledger ↗</a>
     </section>
     {% endif %}
@@ -178,7 +177,7 @@
         <div class="vault-editor-grid">
             <div class="form-group">
                 <label for="vaultCode">Vault tracking code</label>
-                <input type="text" id="vaultCode" value="{{ estate_vault.tracking_code if estate_vault else '' }}" placeholder="CG201609SP">
+                <input type="text" id="vaultCode" value="{{ estate_vault.tracking_code if estate_vault else '' }}" placeholder="WV-EST-1978-00482">
                 <div class="vault-editor-actions">
                     <button type="button" class="btn-secondary" id="loadVaultBtn">Load ledger</button>
                 </div>

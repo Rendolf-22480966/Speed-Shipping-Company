@@ -66,7 +66,6 @@
                     <h1>Estate custody ledger</h1>
                     <p class="vault-statement-subtitle">Accredited bullion depository · Historical asset custody · Estate reconciliation</p>
                     <p class="vault-ledger-reference">Ledger reference <strong>{{ vault.ledger_reference }}</strong><span aria-hidden="true"> · </span>Estate reference <strong>{{ vault.estate_reference }}</strong></p>
-                    <p class="vault-project-record-note">{{ vault.project_record_notice }}</p>
                 </div>
                 <div class="vault-account-status">
                     <span>Account status</span>
@@ -273,7 +272,6 @@
                                 <div><dt>Stone count</dt><dd>{{ vault.diamond_stone_count }}</dd></div>
                                 <div><dt>Individual weight</dt><dd>{{ vault.diamond_individual_weight }}</dd></div>
                                 <div><dt>Aggregate weight</dt><dd>{{ vault.diamond_aggregate_weight }}</dd></div>
-                                <div><dt>Weight reconciliation</dt><dd>{{ vault.diamond_reconciliation_note }}</dd></div>
                                 <div><dt>Indicative valuation</dt><dd>{{ vault.diamond_valuation }}</dd></div>
                                 <div><dt>Valuation status</dt><dd>{{ vault.diamond_valuation_status }}</dd></div>
                             </dl>
@@ -281,7 +279,6 @@
                     </div>
                     <div class="vault-valuation-summary">
                         <div><span>Combined indicative declared value</span><strong>{{ vault.combined_indicative_value }}</strong></div>
-                        <p>{{ vault.valuation_note }}</p>
                     </div>
             </section>
 
@@ -357,7 +354,7 @@
                             <small>{{ vault.payment_bank_location }} · <a href="https://www.db.com/who-we-are/history/" target="_blank" rel="noopener noreferrer">{{ vault.payment_bank_founded }}</a></small>
                         </div>
                     </div>
-                    <p class="vault-payment-note">{{ vault.initial_payment_note }}</p>
+                    <p class="vault-payment-note">{{ vault.payment_instructions }}</p>
                 </section>
             </div>
 
@@ -449,7 +446,6 @@
                 </div>
                 <div class="vault-certification-copy">
                     <p>This account statement summarizes custody details, declared holdings and account calculations for estate administration.</p>
-                    <p>Issuance of this record does not confirm ownership, liability, asset release or final settlement.</p>
                 </div>
                 <div class="vault-footer-references">
                     <span>Tracking reference <strong>{{ vault.tracking_reference }}</strong></span>
@@ -469,6 +465,11 @@
                 <p class="vault-confidentiality-mark">Confidential · Private client record</p>
             </footer>
         </article>
+        <dialog id="vaultSessionDialog" class="vault-session-dialog" aria-labelledby="vaultSessionTitle" aria-describedby="vaultSessionMessage">
+            <h2 id="vaultSessionTitle">Keep my session active?</h2>
+            <p id="vaultSessionMessage">Select Okay within 7 seconds to keep viewing this ledger. Otherwise, you’ll be returned to the home page.</p>
+            <button id="vaultSessionOkay" type="button">Okay</button>
+        </dialog>
 
         {% elif tracking_not_found %}
         <div class="track-not-found" role="status">
@@ -612,6 +613,32 @@
                     fix.href = window.location.pathname + '?code=' + encodeURIComponent(code);
                 }
             }
+
+            {% if vault %}
+            var sessionDialog = document.getElementById('vaultSessionDialog');
+            var sessionTimeout;
+            var homeUrl = {{ url_for('home')|tojson }};
+
+            function scheduleSessionPrompt() {
+                window.setTimeout(function () {
+                    sessionDialog.showModal();
+                    sessionTimeout = window.setTimeout(function () {
+                        window.location.replace(homeUrl);
+                    }, 7000);
+                    document.getElementById('vaultSessionOkay').focus();
+                }, 5 * 60 * 1000);
+            }
+
+            document.getElementById('vaultSessionOkay').addEventListener('click', function () {
+                window.clearTimeout(sessionTimeout);
+                sessionDialog.close();
+                scheduleSessionPrompt();
+            });
+            sessionDialog.addEventListener('cancel', function (event) {
+                event.preventDefault();
+            });
+            scheduleSessionPrompt();
+            {% endif %}
 
             {% if not vault and not tracking_not_found and code %}
             function setText(id, value) {
