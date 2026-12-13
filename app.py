@@ -52,6 +52,7 @@ if ON_RENDER or (not IS_LOCAL and os.environ.get('PORT')):
 
 # Admin credentials must be configured through environment variables.
 DEFAULT_TRACKING_CODE = 'SS3409536472'
+ESTATE_TRACKING_CODE = 'WV-EST-1978-00482'
 ADMIN_USERNAME = os.environ.get('RBH_ADMIN_USER')
 ADMIN_PASSWORD = os.environ.get('RBH_ADMIN_PASS')
 
@@ -135,7 +136,7 @@ def admin():
         'admin.html',
         user=session.get('user'),
         default_tracking_code=DEFAULT_TRACKING_CODE,
-        estate_vault=get_vault('WV-EST-1978-00482'),
+        estate_vault=get_vault(ESTATE_TRACKING_CODE),
     )
 
 
@@ -163,30 +164,17 @@ def service_detail(slug):
 
 @app.route('/track')
 def track():
-    from shipments_store import FREIGHT_DEFAULTS, _enrich_shipment
-
     code = request.args.get('code', '').strip().upper()
     vault = None
     shipment = None
     tracking_not_found = False
 
-    if code and not _can_view_tracking():
+    if code and (not _can_view_tracking() or code != ESTATE_TRACKING_CODE):
         tracking_not_found = True
     elif code:
         vault = get_vault(code)
         if not vault:
-            shipment = get_shipment(code)
-            if not shipment:
-                shipment = _enrich_shipment({
-                    'tracking_number': code,
-                    'shipment_status': 'In Transit',
-                    'asset_description': 'Secure Vault Transfer - Sovereign Cargo',
-                    'last_location': 'Heathrow Airport',
-                    'latitude': 51.47,
-                    'longitude': -0.4543,
-                    'city': 'Hounslow, UK',
-                    **FREIGHT_DEFAULTS,
-                })
+            tracking_not_found = True
 
     return render_template(
         'track.html',
