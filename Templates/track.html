@@ -422,6 +422,17 @@
                     </div>
                     <dl class="vault-record-list">
                         <div><dt>Estate reference</dt><dd>{{ vault.estate_reference }}</dd></div>
+                        <div><dt>Probate court</dt><dd>{{ vault.probate_court }}</dd></div>
+                        <div><dt>Court address</dt><dd>{{ vault.probate_address }}</dd></div>
+                        <div><dt>Case reference</dt><dd>{{ vault.probate_case_reference }}</dd></div>
+                        <div><dt>Grant date</dt><dd>{{ vault.probate_grant_date }}</dd></div>
+                        <div><dt>Recorded validity</dt><dd>{{ vault.probate_validity }}</dd></div>
+                        <div><dt>Petitioner</dt><dd>{{ vault.probate_petitioner }}</dd></div>
+                        <div><dt>Legal representative</dt><dd>{{ vault.probate_attorney }}</dd></div>
+                        <div><dt>Participant / objector</dt><dd>{{ vault.probate_objector }}</dd></div>
+                        <div><dt>Co-heirs</dt><dd>{{ vault.probate_co_heirs }}</dd></div>
+                        <div><dt>Presiding judge</dt><dd>{{ vault.probate_judge }}</dd></div>
+                        <div><dt>Court registry clerk</dt><dd>{{ vault.probate_clerk }}</dd></div>
                         <div><dt>Estate documentation</dt><dd>{{ vault.estate_documentation_status }}</dd></div>
                         <div><dt>Ownership verification</dt><dd>{{ vault.ownership_verification_status }}</dd></div>
                         <div><dt>Authorized beneficiary</dt><dd>{{ vault.authorized_beneficiary }}</dd></div>
@@ -437,7 +448,7 @@
                     <h2>Statement of Custody and Estate Reconciliation</h2>
                 </div>
                 <div class="vault-certification-copy">
-                    <p>This project record summarizes custody details, declared holdings and account calculations for the sample estate scenario.</p>
+                    <p>This account statement summarizes custody details, declared holdings and account calculations for estate administration.</p>
                     <p>Issuance of this record does not confirm ownership, liability, asset release or final settlement.</p>
                 </div>
                 <div class="vault-footer-references">

@@ -92,6 +92,15 @@
         .estate-reference-link:hover { color: #fff; }
         .estate-reference-note { margin: 12px 0 0; color: #aaa; font-size: 10px; line-height: 1.5; }
 
+        .vault-editor-panel { margin: 0 0 24px; padding: 20px; border: 1px solid rgba(214,175,55,0.45); border-radius: 6px; background: #0d0d0d; }
+        .vault-editor-panel h2 { margin: 0 0 6px; color: #f1e4bd; font-family: Georgia, serif; font-size: 18px; font-weight: 500; }
+        .vault-editor-panel p { margin: 0 0 16px; color: #999; font-size: 10px; line-height: 1.5; }
+        .vault-editor-grid { display: grid; grid-template-columns: 180px 1fr; gap: 16px; align-items: start; }
+        .vault-editor-grid textarea { min-height: 260px; resize: vertical; font-family: Consolas, monospace; font-size: 11px; line-height: 1.45; }
+        .vault-editor-actions { display: flex; gap: 10px; }
+        .vault-editor-actions button { margin-top: 10px; }
+        @media(max-width: 600px) { .vault-editor-grid { grid-template-columns: 1fr; } }
+
         @media(max-width: 600px) { .estate-reference-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
         @media(max-width: 420px) { .estate-reference-grid { grid-template-columns: 1fr; } .estate-reference-heading { flex-direction: column; } }
@@ -162,6 +171,27 @@
         <a class="estate-reference-link" href="{{ url_for('track', code=estate_vault.tracking_code) }}" target="_blank" rel="noopener">Open estate custody ledger ↗</a>
     </section>
     {% endif %}
+
+    <section class="vault-editor-panel" aria-labelledby="vaultEditorTitle">
+        <h2 id="vaultEditorTitle">Estate vault ledger editor</h2>
+        <p>Load a vault record by its tracking code, insert or correct ledger fields as JSON, then save. Updates appear on the public estate ledger immediately.</p>
+        <div class="vault-editor-grid">
+            <div class="form-group">
+                <label for="vaultCode">Vault tracking code</label>
+                <input type="text" id="vaultCode" value="{{ estate_vault.tracking_code if estate_vault else '' }}" placeholder="CG201609SP">
+                <div class="vault-editor-actions">
+                    <button type="button" class="btn-secondary" id="loadVaultBtn">Load ledger</button>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="vaultJson">Ledger fields (JSON)</label>
+                <textarea id="vaultJson" placeholder='{"account_status":"Financial clearance received","outstanding_clearance_fee":"€0.00"}'></textarea>
+                <div class="vault-editor-actions">
+                    <button type="button" id="saveVaultBtn">Save estate ledger</button>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <form id="ledgerForm">
 
@@ -500,6 +530,64 @@
 
             });
 
+    });
+
+
+    const vaultCodeInput = document.getElementById('vaultCode');
+    const vaultJsonInput = document.getElementById('vaultJson');
+
+    function loadVaultLedger() {
+        const code = vaultCodeInput.value.trim().toUpperCase();
+        if (!code) {
+            alert('Enter a vault tracking code.');
+            return;
+        }
+        vaultCodeInput.value = code;
+        fetch('/api/vault/' + encodeURIComponent(code), { credentials: 'same-origin' })
+            .then(r => r.ok ? r.json() : Promise.reject())
+            .then(data => {
+                vaultJsonInput.value = JSON.stringify(data, null, 2);
+            })
+            .catch(() => alert('Vault ledger not found.'));
+    }
+
+    document.getElementById('loadVaultBtn').addEventListener('click', loadVaultLedger);
+    loadVaultLedger();
+
+    document.getElementById('saveVaultBtn').addEventListener('click', () => {
+        const code = vaultCodeInput.value.trim().toUpperCase();
+        if (!code) {
+            alert('Enter a vault tracking code.');
+            return;
+        }
+
+        let payload;
+        try {
+            payload = JSON.parse(vaultJsonInput.value);
+        } catch (error) {
+            alert('Ledger fields must be valid JSON.');
+            return;
+        }
+        if (!payload || Array.isArray(payload) || typeof payload !== 'object') {
+            alert('Ledger fields must be a JSON object.');
+            return;
+        }
+
+        vaultCodeInput.value = code;
+        payload.tracking_code = code;
+        fetch('/api/vault/' + encodeURIComponent(code), {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'same-origin',
+            body: JSON.stringify(payload),
+        })
+            .then(r => r.ok ? r.json() : Promise.reject())
+            .then(() => {
+                const toast = document.getElementById('toast');
+                toast.innerText = 'ESTATE LEDGER SYNCED — Updates saved for ' + code;
+                setTimeout(() => { toast.innerText = ''; }, 5000);
+            })
+            .catch(() => alert('Save failed. Check that you are signed in and the JSON is valid.'));
     });
 
 

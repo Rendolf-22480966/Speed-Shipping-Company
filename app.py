@@ -25,7 +25,7 @@ from shipments_store import (
     valid_codes,
     normalize_code,
 )
-from vault_store import get_vault, is_vault_code
+from vault_store import get_vault, is_vault_code, upsert_vault
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -218,6 +218,16 @@ def api_get_vault(code):
     record = get_vault(code)
     if not record:
         abort(404)
+    return jsonify(record)
+
+
+@app.route('/api/vault/<code>', methods=['PUT', 'POST'])
+@login_required
+def api_update_vault(code):
+    payload = request.get_json(silent=True) or {}
+    record = upsert_vault(code, payload)
+    if not record:
+        abort(400)
     return jsonify(record)
 
 
